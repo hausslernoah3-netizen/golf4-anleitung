@@ -1,0 +1,982 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex,nofollow"></head><body><style>
+.vbox{margin:8px 0 4px;width:100%;max-width:640px}
+.vbox .vf{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vbox .vbar{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.vbox .vbar button{font:inherit;font-size:.9em;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+a.ts.on{background:var(--warn);color:var(--bg)}
+#vidlay{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column}
+#vidlay iframe{flex:1 1 auto;width:100%;border:0;min-height:0}
+#vidlay .vbar{display:flex;gap:8px;justify-content:center;padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));background:#000}
+#vidlay .vbar button{font:inherit;font-size:15px;font-weight:600;padding:10px 16px;border-radius:999px;border:0;background:#fff;color:#000;cursor:pointer}
+@media (orientation:landscape) and (max-height:500px){#vidlay .vbar{position:absolute;top:calc(6px + env(safe-area-inset-top,0px));right:max(6px,env(safe-area-inset-right,0px));padding:0;background:transparent}#vidlay .vbar button{opacity:.85;padding:8px 12px;font-size:13px}}
+</style><title>Zahnriemen Golf 4 TDI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: eine Lesespalte wie ein Werkstatt-Leitfaden. Jedes Thema beginnt mit einem nummerierten Übersichtsbild, jeder Schritt ist ein Paar aus Zeichnung und Text. */
+:root{
+  --bg:#edf0f4; --surface:#ffffff; --fg:#15202b; --muted:#536170; --line:#c7d0da;
+  --accent:#1c5fc4; --accent-soft:#dbe7fb;
+  --tool:#b9520a; --tool-soft:#fbe3cf;
+  --ok:#197544; --ok-soft:#dcf1e5;
+  --warn:#b3261e; --warn-soft:#fbe6e3;
+  --metal:#e1e7ee; --belt:#2a3440;
+  --font-body:"Barlow","Segoe UI",system-ui,sans-serif;
+  --font-head:"Barlow Semi Condensed","Arial Narrow","Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f151b; --surface:#18212a; --fg:#e7edf3; --muted:#9ba8b5; --line:#34414e;
+    --accent:#72abff; --accent-soft:#1b2d4a;
+    --tool:#ffa55c; --tool-soft:#40290f;
+    --ok:#62d296; --ok-soft:#15321f;
+    --warn:#ff8f85; --warn-soft:#3b1d1a;
+    --metal:#27333f; --belt:#b4c0cc;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f151b; --surface:#18212a; --fg:#e7edf3; --muted:#9ba8b5; --line:#34414e;
+  --accent:#72abff; --accent-soft:#1b2d4a;
+  --tool:#ffa55c; --tool-soft:#40290f;
+  --ok:#62d296; --ok-soft:#15321f;
+  --warn:#ff8f85; --warn-soft:#3b1d1a;
+  --metal:#27333f; --belt:#b4c0cc;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.55;margin:0}
+.page{max-width:840px;margin:0 auto;padding-block:28px 72px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:40px}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,44px);font-weight:700}
+h2{font-size:28px;font-weight:700}
+h3{font-size:22px;font-weight:700}
+h4{font-size:18px;font-weight:600}
+p{margin:0;max-width:66ch}
+a{color:var(--accent)}
+a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.eyebrow{font-family:var(--font-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.sub{color:var(--muted);font-size:18px}
+.small{font-size:15px;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.mono{font-family:var(--font-mono);font-weight:600;font-size:.92em;white-space:nowrap}
+.nm{font-family:var(--font-mono);font-weight:600;font-size:.92em;white-space:nowrap;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+header.top{display:flex;flex-direction:column;gap:12px;border-bottom:2px solid var(--fg);padding-bottom:22px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 8px}
+nav.toc a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:15px;text-decoration:none;color:var(--fg)}
+
+.box{border-left:5px solid var(--line);background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.box .tag{font-family:var(--font-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.box.warn{border-color:var(--warn);background:var(--warn-soft)} .box.warn .tag{color:var(--warn)}
+.box.note{border-color:var(--accent);background:var(--accent-soft)} .box.note .tag{color:var(--accent)}
+.box.ok{border-color:var(--ok);background:var(--ok-soft)} .box.ok .tag{color:var(--ok)}
+.box.var{border-color:var(--tool);background:var(--tool-soft)} .box.var .tag{color:var(--tool)}
+.box ol,.box ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:5px;max-width:66ch}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:0;padding:0;font-size:16px}
+.legend li{display:flex;align-items:center;gap:8px}
+.sw{width:18px;height:18px;border-radius:3px;border:2px solid var(--fg);flex:none}
+.sw.a{background:var(--accent)} .sw.t{background:var(--tool)} .sw.o{background:var(--ok)} .sw.w{background:var(--warn)}
+
+ul.plain,ol.plain{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;max-width:66ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.cols section{display:flex;flex-direction:column;gap:8px;min-width:0}
+
+/* Zeichnungen */
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:15px;color:var(--muted);line-height:1.4}
+figcaption b{color:var(--fg)}
+.fig text{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--fg)}
+.fig .t-ok{fill:var(--ok)} .fig .t-warn{fill:var(--warn)} .fig .t-tool{fill:var(--tool)} .fig .t-acc{fill:var(--accent)} .fig .t-mut{fill:var(--muted);font-weight:500;font-size:13px}
+.p{fill:var(--metal);stroke:var(--fg);stroke-width:2}
+.o{fill:none;stroke:var(--fg);stroke-width:2}
+.teeth{fill:none;stroke:var(--fg);stroke-width:8;stroke-dasharray:5 5}
+.hl{stroke:var(--accent);stroke-width:3.5}
+.hlf{fill:var(--accent);stroke:none}
+.soft{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
+.tool{fill:var(--tool-soft);stroke:var(--tool);stroke-width:2.5}
+.toolf{fill:var(--tool);stroke:none}
+.toolline{fill:none;stroke:var(--tool);stroke-linecap:round}
+.lead{fill:none;stroke:var(--muted);stroke-width:1.3}
+.dash{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4}
+.arr-ok{fill:none;stroke:var(--ok);stroke-width:4}
+.arr-warn{fill:none;stroke:var(--warn);stroke-width:4;stroke-dasharray:7 5}
+.arr-fg{fill:none;stroke:var(--fg);stroke-width:2.5}
+.x-warn{stroke:var(--warn);stroke-width:5;stroke-linecap:round}
+.slot-o{fill:none;stroke:var(--fg);stroke-width:15;stroke-linecap:round}
+.slot-i{fill:none;stroke:var(--surface);stroke-width:11;stroke-linecap:round}
+.fgf{fill:var(--fg);stroke:none}
+.okf{fill:var(--ok);stroke:none} .warnf{fill:var(--warn);stroke:none}
+.m-ok{fill:var(--ok)} .m-warn{fill:var(--warn)} .m-fg{fill:var(--fg)}
+.num-b{fill:var(--accent);stroke:none} .fig text.num-t{fill:var(--surface);font-size:13px;font-weight:700}
+
+/* Übersichtsbilder mit Nummern */
+.ovs .bay{fill:var(--bg);stroke:var(--muted);stroke-width:1.6}
+.ovs .f{fill:var(--metal);stroke:var(--fg);stroke-width:2}
+.ovs .s{fill:none;stroke:var(--fg);stroke-width:2}
+.ovs .bl{fill:none;stroke:var(--belt)}
+.ovs .g{fill:var(--bg);stroke:var(--muted);stroke-width:1.6;stroke-dasharray:6 4}
+.ovs .on .f{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3.5}
+.ovs .on .s,.ovs .on .bl{stroke:var(--accent)}
+.ovs .on .g{stroke:var(--accent);stroke-width:2.5}
+.ovs .sq rect{fill:var(--ok);stroke:var(--surface);stroke-width:1.5}
+.fig.ovs .sq text{fill:var(--surface);font-size:12.5px;font-weight:700}
+.seqnote{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted)}
+.seqnote i{flex:none;width:20px;height:20px;border-radius:4px;background:var(--ok);display:inline-block}
+.wo{border-left:5px solid var(--ok);background:var(--ok-soft);padding:10px 14px;display:flex;flex-direction:column;gap:4px}
+.wo strong{font-family:var(--font-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--ok)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
+.bag{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;border:2px dashed var(--line);border-radius:6px;padding:8px 12px;background:var(--surface);font-size:16px}
+.bag strong{font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--tool);white-space:nowrap}
+.foto{border:2px solid var(--accent);border-radius:6px;background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.foto .tag{font-family:var(--font-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+.foto ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px;max-width:66ch}
+dl.gloss{margin:0;display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:6px 14px;font-size:16px;max-width:70ch}
+dl.gloss dt{font-weight:600} dl.gloss dd{margin:0}
+.have{color:var(--ok);font-weight:600}
+.ovs .off{opacity:.28}
+ol.key li.off{opacity:.7;font-style:italic}
+.ovs .bd circle{fill:var(--surface);stroke:var(--fg);stroke-width:1.5}
+.fig.ovs .bd text{font-size:12px;font-weight:700;fill:var(--fg)}
+.ovs .on .bd circle{fill:var(--accent);stroke:var(--accent)}
+.fig.ovs .on .bd text{fill:var(--surface)}
+ol.key{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 16px;font-size:15.5px;line-height:1.35}
+ol.key li{display:flex;gap:8px;align-items:flex-start;color:var(--muted)}
+ol.key li.on{color:var(--fg);font-weight:600}
+ol.key .b{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--muted);display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-body);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+ol.key li.on .b{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+/* Varianten-Karten */
+.variants{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.variant{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.variant svg{width:100%;max-width:270px;height:auto;align-self:center}
+.variant dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:16px}
+.variant dt{color:var(--muted)} .variant dd{margin:0}
+
+/* Themen und Schritte */
+.topic{display:flex;flex-direction:column;gap:22px}
+.topic-head{display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--fg);padding-top:18px}
+.step{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:20px}
+.step-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+.step-head h3{flex:1 1 300px}
+.num{font-family:var(--font-mono);font-weight:600;color:var(--accent);font-size:15px}
+label.done{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--muted);cursor:pointer;white-space:nowrap}
+label.done input{width:22px;height:22px;accent-color:var(--ok)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.pair .txt{display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (max-width:680px){.pair{grid-template-columns:minmax(0,1fr)}}
+
+.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ok)}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+th{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td.val{font-family:var(--font-mono);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.q{color:var(--warn);font-weight:700}
+@media (max-width:680px){
+  table.stack thead{display:none}
+  table.stack tr{display:block;padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:none}
+  table.stack td{display:block;padding:1px 0;border:none}
+  table.stack td:empty{display:none}
+  table.stack td:first-child{font-weight:600}
+  table.t-teile td:nth-child(2)::before{content:"Menge: ";color:var(--muted)}
+  table.t-teile td:nth-child(3){color:var(--muted);font-size:15.5px}
+  table.t-werte td:nth-child(3)::before{content:"Schritt ";color:var(--muted)}
+  table.t-werte td:nth-child(3),table.t-werte td:nth-child(4){color:var(--muted);font-size:15.5px}
+}
+.tools{border-left:5px solid var(--tool);background:var(--tool-soft);padding:10px 14px;display:flex;flex-direction:column;gap:4px}
+.tools strong{font-family:var(--font-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--tool)}
+.tools ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:3px;max-width:66ch}
+.vid{border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:6px;background:var(--surface);padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+.vid .tag{font-family:var(--font-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--warn)}
+.vid ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;max-width:72ch}
+.vid a.ts{display:inline-block;font-family:var(--font-mono);font-weight:600;font-size:.92em;white-space:nowrap;margin:2px 6px 2px 0;padding:5px 11px;border-radius:999px;border:1.5px solid var(--warn);text-decoration:none;color:inherit;background:transparent}.vid a.ts:hover,.vid a.ts:focus-visible{background:var(--warn);color:var(--bg)}.vid a.ts .dur{font-weight:400;opacity:.75;margin-left:2px}.vid li{margin:6px 0}ol.sub{list-style:none;margin:6px 0 10px;padding:0;max-width:70ch}ol.sub>li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:10px 0;border-top:1px solid var(--line)}ol.sub>li:first-child{border-top:0}ol.sub label.sb{display:flex;align-items:flex-start;gap:7px;cursor:pointer;font-family:var(--font-mono);font-size:.95em;white-space:nowrap;padding-top:1px}ol.sub label.sb input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--ok)}ol.sub label.sb b{min-width:3.4em}ol.sub .sc{min-width:0}ol.sub>li:has(label.sb input:checked) .sc{opacity:.5}ol.sub>li:has(label.sb input:checked) label.sb b{color:var(--ok)}.sc .clip{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:6px}.clip a.ts{display:inline-block;font-family:var(--font-mono);font-weight:600;font-size:.92em;white-space:nowrap;padding:6px 12px;border-radius:999px;border:1.5px solid var(--warn);text-decoration:none;color:inherit;background:var(--warn-soft)}.clip a.ts:hover,.clip a.ts:focus-visible{background:var(--warn);color:var(--bg)}.clip a.ts .dur{font-weight:400;opacity:.75;margin-left:2px}.clip .cd{font-size:.88em;color:var(--muted)}.sc .phs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px}@media (max-width:520px){ol.sub label.sb b{min-width:0}}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chip{font:inherit;font-size:.82em;font-family:var(--font-mono);line-height:1.2;padding:4px 10px;border-radius:6px;white-space:nowrap}.chip.pic{border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--fg);cursor:pointer}.chip.bag{border:2px dashed var(--tool);color:var(--fg);background:var(--surface);white-space:normal}.chip.bin{border:1.5px solid var(--muted);color:var(--muted)}.step-head .klapp{font:inherit;font-size:14px;padding:4px 10px;border-radius:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}.step.zu:not(.auf)>:not(.step-head){display:none!important}.step.zu .step-head h3{opacity:.65}ol.sub>li.hier{outline:3px solid var(--warn);outline-offset:4px;border-radius:6px}#weiter{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;font:inherit;font-weight:700;font-size:15px;padding:12px 16px;border-radius:999px;border:0;background:var(--warn);color:var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}#bildlay{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;padding:calc(56px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 24px max(12px,env(safe-area-inset-left,0px))}#bildlay figure{margin:0 auto;max-width:900px}#bildlay svg,#bildlay img{width:100%;height:auto}#bildlay .zu-x{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));font:inherit;font-weight:700;font-size:16px;padding:10px 16px;border-radius:999px;border:0;background:var(--fg);color:var(--bg);cursor:pointer}
+.photo{margin:0}
+.photo img{display:block;width:100%;max-width:520px;height:auto;border-radius:6px;border:1px solid var(--line)}
+.photo figcaption{font-size:15px;color:var(--muted);margin-top:6px;max-width:520px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="mOk" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="m-ok" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="mWarn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="m-warn" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="mFg" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="m-fg" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+</svg>
+
+<!-- Vorlagen der Übersichtsbilder. Das Skript am Seitenende setzt sie ein, hebt die genannten Teile hervor und baut die Legende. -->
+<template id="tpl-top">
+<svg class="fig ovs" viewBox="0 0 400 330" role="img">
+  <rect class="bay" x="6" y="24" width="388" height="280" rx="18"/>
+  <text x="200" y="17" text-anchor="middle" class="t-mut">Spritzwand</text>
+  <text x="6" y="324" class="t-mut">Beifahrerseite</text><text x="200" y="324" text-anchor="middle" class="t-mut">Fahrzeugfront</text><text x="394" y="324" text-anchor="end" class="t-mut">Fahrerseite</text>
+  <g data-k="gear" data-n="12" data-l="Getriebe" data-b="319,146"><rect class="f" x="292" y="108" width="54" height="76" rx="6"/></g>
+  <g data-k="cover" data-n="1" data-l="Motorabdeckung, darunter der Zylinderkopf" data-b="220,146"><rect class="f" x="150" y="96" width="140" height="100" rx="10"/></g>
+  <g data-k="guard" data-n="2" data-l="Oberer Zahnriemenschutz" data-b="134,146"><rect class="f" x="120" y="104" width="28" height="84" rx="6"/></g>
+  <g data-k="mount" data-n="3" data-l="Motorlager rechts" data-b="91,147"><rect class="f" x="66" y="124" width="50" height="46" rx="5"/></g>
+  <g data-k="tank" data-n="4" data-l="Kühlmittel-Ausgleichsbehälter" data-b="64,72"><circle class="f" cx="64" cy="72" r="26"/></g>
+  <g data-k="filter" data-n="5" data-l="Kraftstofffilter" data-b="34,146"><circle class="f" cx="34" cy="146" r="16"/></g>
+  <g data-k="servo" data-n="6" data-l="Servoöl-Behälter" data-b="48,214"><circle class="f" cx="48" cy="214" r="17"/></g>
+  <g data-k="fuel" data-n="7" data-l="Kraftstoffleitungen zum Zylinderkopf" data-b="118,90"><path class="s" style="stroke-width:4px" d="M46 131C80 100 120 84 168 100"/></g>
+  <g data-k="pipe" data-n="8" data-l="Ladeluftrohr" data-b="236,225"><path class="s" style="stroke-width:12px;stroke-linecap:round" d="M66 262C112 256 132 236 180 228L290 222"/></g>
+  <g data-k="lamp" data-n="9" data-l="Scheinwerfer rechts" data-b="62,287"><rect class="f" x="16" y="276" width="92" height="22" rx="6"/></g>
+  <g data-k="batt" data-n="10" data-l="Batterie" data-b="349,251"><rect class="f" x="318" y="216" width="62" height="70" rx="5"/></g>
+  <g data-k="air" data-n="11" data-l="Luftfilterkasten" data-b="349,69"><rect class="f" x="316" y="38" width="66" height="62" rx="6"/></g>
+</svg>
+</template>
+
+<template id="tpl-under">
+<svg class="fig ovs" viewBox="0 -16 400 412" role="img">
+  <text x="200" y="-2" text-anchor="middle" class="t-mut">Fahrzeugfront</text>
+  <text x="6" y="390" class="t-mut">Beifahrerseite</text><text x="200" y="390" text-anchor="middle" class="t-mut">Fahrzeugheck</text><text x="394" y="390" text-anchor="end" class="t-mut">Fahrerseite</text>
+  <g data-k="bumper" data-n="1" data-l="Stoßfänger vorn, von unten gesehen" data-b="60,35"><rect class="f" x="30" y="12" width="340" height="46" rx="18"/></g>
+  <g data-k="rad" data-n="10" data-l="Kühler. Unten sitzt die Ablassschraube oder der untere Kühlerschlauch" data-b="200,41"><rect class="f" x="120" y="30" width="160" height="22" rx="4"/></g>
+  <g data-k="wheelr" data-n="5" data-l="Radkasten vorn rechts, Rad ist abgenommen" data-b="36,175"><rect class="g" x="14" y="120" width="44" height="110" rx="10"/></g>
+  <g data-k="wheell" data-n="11" data-l="Rad vorn links" data-b="364,175"><rect class="f" x="342" y="120" width="44" height="110" rx="10"/></g>
+  <g data-k="liner" data-n="4" data-l="Radhausschale rechts: die schwarze Kunststoffschale im Radkasten" data-b="73,175"><rect class="f" x="62" y="100" width="22" height="150" rx="8"/></g>
+  <g data-k="tray" data-n="2" data-l="Geräuschdämpfung: die große schwarze Kunststoffwanne direkt unter dem Motor" data-b="200,96"><rect class="f" x="92" y="62" width="216" height="178" rx="14"/></g>
+  <g data-k="screws" data-n="3" data-l="Schrauben der Geräuschdämpfung rundum am Rand" data-b="128,88"><circle class="f" cx="106" cy="74" r="5"/><circle class="f" cx="200" cy="70" r="5"/><circle class="f" cx="294" cy="74" r="5"/><circle class="f" cx="101" cy="150" r="5"/><circle class="f" cx="299" cy="150" r="5"/><circle class="f" cx="110" cy="228" r="5"/><circle class="f" cx="200" cy="231" r="5"/><circle class="f" cx="290" cy="228" r="5"/></g>
+  <g data-k="pan" data-n="7" data-l="Ölwanne des Motors, liegt hinter der Geräuschdämpfung" data-b="182,159"><rect class="s" style="stroke-dasharray:6 4" x="140" y="124" width="84" height="70" rx="8"/></g>
+  <g data-k="gearu" data-n="9" data-l="Getriebe, liegt hinter der Geräuschdämpfung" data-b="264,159"><rect class="s" style="stroke-dasharray:6 4" x="236" y="128" width="56" height="62" rx="8"/></g>
+  <g data-k="sub" data-n="6" data-l="Hilfsrahmen (Achsträger)" data-b="200,263"><rect class="f" x="70" y="246" width="260" height="34" rx="8"/></g>
+  <g data-k="sill" data-n="8" data-l="Schweller mit den Aufnahmepunkten für Wagenheber und Unterstellbock" data-b="46,330"><rect class="f" x="38" y="292" width="16" height="78" rx="3"/><rect class="f" x="346" y="292" width="16" height="78" rx="3"/></g>
+</svg>
+</template>
+
+<template id="tpl-arch">
+<svg class="fig ovs" viewBox="0 0 400 300" role="img">
+  <g data-k="fender" data-n="1" data-l="Kotflügel vorn rechts, von außen gesehen" data-b="40,90"><path class="f" d="M10 50H390V200H320A120 120 0 0 0 80 200H10z"/></g>
+  <g data-k="sillr" data-n="6" data-l="Schweller, darunter der Aufnahmepunkt für den Unterstellbock" data-b="40,213"><rect class="f" x="10" y="200" width="70" height="26" rx="4"/></g>
+  <g data-k="bump" data-n="7" data-l="Stoßfänger vorn" data-b="356,222"><rect class="f" x="320" y="200" width="70" height="44" rx="8"/></g>
+  <g data-k="liner" data-n="2" data-l="Radhausschale: schwarze Kunststoffschale, die den Radkasten innen auskleidet" data-b="124,124"><path class="s" style="stroke-width:14px" d="M92 200A108 108 0 0 1 308 200"/></g>
+  <g data-k="strut" data-n="4" data-l="Federbein" data-b="200,128"><rect class="f" x="188" y="96" width="24" height="70" rx="4"/></g>
+  <g data-k="hub" data-n="3" data-l="Bremsscheibe mit Radnabe, das Rad ist abgenommen" data-b="200,200"><circle class="f" cx="200" cy="200" r="50"/></g>
+  <g data-k="pulley" data-n="5" data-l="Dahinter liegt die Riemenseite des Motors mit der Riemenscheibe der Kurbelwelle" data-b="268,170"><circle class="g" cx="268" cy="170" r="26"/></g>
+  <g data-k="trayside" data-n="8" data-l="Geräuschdämpfung, von der Seite als Kante unter dem Motor zu sehen" data-b="300,269"><rect class="f" x="230" y="262" width="150" height="12" rx="4"/></g>
+  <text x="6" y="294" class="t-mut">← Fahrzeugheck</text><text x="394" y="294" text-anchor="end" class="t-mut">Fahrtrichtung →</text>
+</svg>
+</template>
+
+<template id="tpl-acc">
+<svg class="fig ovs" viewBox="0 0 400 400" role="img">
+  <g data-k="guardu" data-n="5" data-l="Unterer Zahnriemenschutz" data-b="76,346"><rect class="f" x="60" y="242" width="150" height="120" rx="24"/></g>
+  <g data-k="guardm" data-n="4" data-l="Mittlerer Zahnriemenschutz" data-b="78,196"><rect class="f" x="64" y="152" width="126" height="88" rx="8"/></g>
+  <g data-k="guard" data-n="1" data-l="Oberer Zahnriemenschutz" data-b="130,60"><rect class="f" x="70" y="20" width="120" height="130" rx="36"/></g>
+  <g data-k="bracket" data-n="3" data-l="Motorhalter, mit 3 Schrauben am Motorblock" data-b="150,176"><path class="f" d="M96 150L186 138L196 166L140 232L96 218z"/><circle class="s" cx="110" cy="184" r="5"/><circle class="s" cx="180" cy="152" r="5"/><circle class="s" cx="128" cy="212" r="5"/></g>
+  <g data-k="mount" data-n="2" data-l="Motorlager rechts, sitzt oben auf dem Motorhalter" data-b="208,117"><rect class="f" x="160" y="100" width="96" height="34" rx="6"/></g>
+  <g data-k="pvbelt" data-n="7" data-l="Keilrippenriemen" data-b="235,341"><path class="bl" style="stroke-width:6px" d="M122 270.1L296.3 135.4A20 20 0 0 1 328.8 143.1L365.4 222.7A27 27 0 0 1 366.4 237.5L344.5 322.7A23 23 0 0 1 319.6 340.9L145.7 340.8A41 41 0 0 1 122 270.1Z"/></g>
+  <g data-k="damper" data-n="6" data-l="Schwingungsdämpfer mit Riemenscheibe" data-b="150,300"><circle class="f" cx="150" cy="300" r="38"/><circle class="s" cx="150" cy="300" r="26"/></g>
+  <g data-k="pvt" data-n="8" data-l="Spannelement des Keilrippenriemens" data-b="198,191"><circle class="f" cx="198" cy="191" r="13"/></g>
+  <g data-k="alt" data-n="9" data-l="Generator" data-b="310,150"><circle class="f" cx="310" cy="150" r="17"/></g>
+  <g data-k="ac" data-n="10" data-l="Klimakompressor, falls vorhanden" data-b="340,232"><circle class="f" cx="340" cy="232" r="24"/></g>
+  <g data-k="servo" data-n="11" data-l="Servopumpe" data-b="322,318"><circle class="f" cx="322" cy="318" r="20"/></g>
+  <text x="6" y="392" class="t-mut">← Spritzwand</text><text x="394" y="392" text-anchor="end" class="t-mut">Fahrtrichtung →</text>
+</svg>
+</template>
+
+<template id="tpl-belt">
+<svg class="fig ovs" viewBox="0 0 400 436" role="img">
+  <g data-k="rear" data-n="7" data-l="Hinterer Zahnriemenschutz" data-b="312,36"><rect class="g" x="84" y="8" width="250" height="412" rx="44"/></g>
+  <g data-k="flange" data-n="8" data-l="Dichtflansch der Kurbelwelle" data-b="256,404"><circle class="g" cx="200" cy="370" r="50"/></g>
+  <g data-k="belt" data-n="6" data-l="Zahnriemen" data-b="281,165"><path class="bl" style="stroke-width:9px;stroke-linejoin:round" d="M138 88A62 62 0 1 1 261 92L299 238A28 28 0 0 1 296 259L233 389A38 38 0 0 1 162 362L159 287A21 21 0 0 0 159 273L169 195A35 35 0 0 0 167 170Z"/></g>
+  <g data-k="cam" data-n="1" data-l="Nockenwellenrad mit Nabe" data-b="200,42"><circle class="f" cx="200" cy="80" r="56"/><circle class="s" cx="200" cy="80" r="22"/><circle class="fgf" cx="200" cy="80" r="6"/></g>
+  <g data-k="tens" data-n="2" data-l="Spannrolle" data-b="134,185"><circle class="f" cx="134" cy="185" r="30"/></g>
+  <g data-k="idler" data-n="3" data-l="Umlenkrolle" data-b="138,280"><circle class="f" cx="138" cy="280" r="16"/></g>
+  <g data-k="wp" data-n="4" data-l="Wasserpumpe" data-b="272,245"><circle class="f" cx="272" cy="245" r="23"/></g>
+  <g data-k="crank" data-n="5" data-l="Kurbelwellenrad" data-b="200,370"><circle class="f" cx="200" cy="370" r="33"/></g>
+  <text x="6" y="432" class="t-mut">← Spritzwand</text><text x="394" y="432" text-anchor="end" class="t-mut">Fahrtrichtung →</text>
+</svg>
+</template>
+
+<template id="tpl-cam">
+<svg class="fig ovs" viewBox="0 0 400 330" role="img">
+  <circle class="teeth" cx="200" cy="165" r="96"/>
+  <g data-k="wheel" data-n="5" data-l="Nockenwellenrad" data-b="276,194"><circle class="f" cx="200" cy="165" r="92"/><circle class="s" cx="270" cy="165" r="9"/><circle class="s" cx="249.5" cy="214.5" r="9"/><circle class="s" cx="200" cy="235" r="9"/><circle class="s" cx="150.5" cy="214.5" r="9"/><circle class="s" cx="130" cy="165" r="9"/><circle class="s" cx="150.5" cy="115.5" r="9"/><circle class="s" cx="200" cy="95" r="9"/><circle class="s" cx="249.5" cy="115.5" r="9"/></g>
+  <path class="slot-o" d="M161 140.6A46 46 0 0 1 175.6 126M224.4 126A46 46 0 0 1 239 140.6M239 189.4A46 46 0 0 1 224.4 204M175.6 204A46 46 0 0 1 161 189.4"/>
+  <path class="slot-i" d="M161 140.6A46 46 0 0 1 175.6 126M224.4 126A46 46 0 0 1 239 140.6M239 189.4A46 46 0 0 1 224.4 204M175.6 204A46 46 0 0 1 161 189.4"/>
+  <g data-k="hub" data-n="4" data-l="Nabe mit Geberrad. Die Zentralschraube bleibt fest" data-b="200,165"><circle class="f" cx="200" cy="165" r="25"/></g>
+  <g data-k="bolts" data-n="2" data-l="3 Schrauben des Nockenwellenrads in Langlöchern" data-b="262,141"><circle class="f" cx="167.5" cy="132.5" r="6"/><circle class="f" cx="232.5" cy="132.5" r="6"/><circle class="f" cx="232.5" cy="197.5" r="6"/></g>
+  <g data-k="pin" data-n="3" data-l="Absteckstift 3359 im freien Langloch links unten" data-b="138,196"><circle class="toolf" cx="167.5" cy="197.5" r="9"/></g>
+  <g data-k="mark" data-n="1" data-l="OT-Markierung: Der Pfeil am hinteren Zahnriemenschutz zeigt auf die Nase am Geberrad" data-b="168,80"><circle class="hlf" cx="189.7" cy="136.8" r="5"/><path class="arr-fg" d="M178 94L187 126" marker-end="url(#mFg)"/></g>
+</svg>
+</template>
+
+<template id="tpl-crank">
+<svg class="fig ovs" viewBox="0 0 400 300" role="img">
+  <g data-k="flange" data-n="5" data-l="Dichtflansch" data-b="330,264"><rect class="g" x="40" y="40" width="320" height="250" rx="18"/></g>
+  <circle class="teeth" cx="190" cy="185" r="63"/>
+  <g data-k="wheel" data-n="4" data-l="Kurbelwellenrad" data-b="190,226"><circle class="f" cx="190" cy="185" r="58"/></g>
+  <g data-k="bolt" data-n="6" data-l="Zentralschraube. Nur zum Drehen benutzen, nie lösen" data-b="190,185"><circle class="s" cx="190" cy="185" r="15"/></g>
+  <g data-k="stop" data-n="1" data-l="Kurbelwellenstopp T10050, von vorn auf die Zähne geschoben" data-b="146,108"><rect class="tool" x="168" y="98" width="44" height="44" rx="6"/><circle class="tool" cx="190" cy="116" r="15"/></g>
+  <g data-k="peg" data-n="2" data-l="Zapfen des Werkzeugs in der Bohrung des Dichtflanschs" data-b="268,84"><circle class="g" cx="240" cy="98" r="12"/><path class="toolline" style="stroke-width:8px" d="M212 112L238 99"/><circle class="toolf" cx="240" cy="98" r="7"/></g>
+  <g data-k="marks" data-n="3" data-l="Markierung am Rad steht oben, genau gegenüber der Markierung am Werkzeug" data-b="158,156"><path class="fgf" d="M184 133H196L190 142z"/><path style="fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round" d="M190 147V158"/></g>
+</svg>
+</template>
+<div class="page">
+
+<header class="top">
+  <h1>Golf 4: Restarbeiten</h1>
+  <nav class="toc" aria-label="Inhalt">
+    <a href="#t1">1 Bremse hinten</a><a href="#t2">2 Ölstand</a><a href="#t3">3 Filter</a><a href="#t4">4 Zettel</a><a href="#t5">5 Probefahrt</a><a href="#t6">6 Werkstatt</a><a href="#nach">Nachschlagen</a>
+  </nav>
+</header>
+
+<!-- ================= V123: Teile 1 bis 6 ================= -->
+
+<section class="topic" id="t1" aria-labelledby="h-t1">
+  <div class="topic-head">
+    <span class="eyebrow">Teil 1 · jetzt</span>
+    <h2 id="h-t1">Bremse hinten: Scheiben und Beläge</h2>
+    <p>Bis 9b ist alles fertig. Jetzt die Bremse hinten, eine Seite nach der anderen. Der Sattel hinten hat die Handbremse eingebaut: Den Kolben drehst du zurück, nie nur drücken.</p>
+  </div>
+<div class="box note" style="margin-top:0"><strong class="tag">Erst das ganze Video ansehen</strong><p><b>Video B, Autogedöns, Deutsch, 11 Minuten:</b> Golf 4, Bremsscheiben und Beläge hinten komplett gewechselt, mit Handbremssattel. Seine Anzugswerte sind dieselben wie hier: Scheibe 4 Nm, Träger 80 Nm, Sattel 35 Nm. Er verbaut Scheiben 8N0 615 601 B und Beläge 1J0 698 451 K. Ob deine Brembo-Teile genau diese VW-Nummern ersetzen, habe ich nicht geprüft <span class="q">?</span> Wo Video und Anleitung sich widersprechen, gilt die Anleitung.</p><div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/O-NP1HgAJaQ?start=0&amp;end=650&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video B, Abschnitt 0:00 bis 10:50 abspielen">&#9654; B · 0:00–10:50 <span class="dur">650 s</span></a><span class="cd">Ganzes Video: Bremse hinten am Golf 4 erneuern.</span></div></div>
+  <article class="step" id="s11a">
+    <div class="step-head"><span class="num">Schritt 1a</span><h3>Vorbereiten, Heck aufbocken</h3><label class="done"><input type="checkbox" id="nd11a">erledigt</label></div>
+    <div class="txt">
+<div class="tools"><strong>Werkzeug für diesen Schritt</strong><ul><li>Wagenheber, beide Böcke, Keile</li><li>Nuss 13 mm und flacher Maulschlüssel 15 mm</li><li>Kreuzschlitz-Schraubendreher und Torx T30</li><li>Innensechskant 8 und 10 mm, nur falls der Bremsträger ab muss</li><li>Kolbenrücksteller CCLIFE (Adapter mit 2 Zapfen) und ein Maulschlüssel zum Gegenhalten</li><li>Kleiner Drehmomentschlüssel (4 Nm), großer (35, 80, 120 Nm)</li><li>Spritze, leere Flasche, Lappen, Bremsenreiniger, Spiritus, Drahtbürste, Bremsenpaste, Draht oder Kabelbinder, Gummihammer</li><li>Kleine Flasche neue Bremsflüssigkeit, die Sorte steht auf dem Deckel des Behälters</li><li>Ein Helfer</li></ul></div>
+<ol class="sub"><li><label class="sb"><input type="checkbox" id="n11a-1"><b>1a.1</b></label><div class="sc"><b>Teile auspacken.</b> Zwei Bremsscheiben Brembo 08.7165.11 (230 mm, 9 mm dick) mit neuen Befestigungsschrauben. Der Belagsatz Brembo P 85 020: 4 Beläge, Federn, 4 Sattelschrauben. Fehlt etwas: Foto an mich.</div></li><li><label class="sb"><input type="checkbox" id="n11a-2"><b>1a.2</b></label><div class="sc"><b>Bremsflüssigkeit absaugen.</b> Den Behälter im Motorraum öffnen, Lappen rundherum. Mit der Spritze absaugen, bis der Stand etwa bei MIN steht, nicht tiefer. Sonst läuft er über, wenn du die Kolben zurückdrehst. Die Flüssigkeit in eine beschriftete Flasche, nicht wieder einfüllen. Spritzer auf Lack sofort mit viel Wasser abwaschen. Deckel locker auflegen.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/HOOZX4IJapc?start=160&amp;end=198&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video X, Abschnitt 2:40 bis 3:18 abspielen">&#9654; X · 2:40–3:18 <span class="dur">38 s</span></a><span class="cd">Nur zur Lage des Behälters. Auffüllen bis Max gilt hier nicht, du saugst ab.</span></div></div></li><li><label class="sb"><input type="checkbox" id="n11a-3"><b>1a.3</b></label><div class="sc"><b>Radschrauben hinten</b> an beiden Rädern eine halbe Umdrehung lösen, solange die Räder noch am Boden stehen.</div></li><li><label class="sb"><input type="checkbox" id="n11a-4"><b>1a.4</b></label><div class="sc"><b>Sichern.</b> Keile vor und hinter ein Vorderrad, 1. Gang einlegen. Dann die Handbremse lösen. Sie bleibt bei der ganzen Arbeit gelöst, das Bremspedal wird nicht getreten.</div></li><li><label class="sb"><input type="checkbox" id="n11a-5"><b>1a.5</b></label><div class="sc"><b>Heck aufbocken.</b> Mit dem Wagenheber am hinteren Aufnahmepunkt im Schweller anheben, kurz vor dem Hinterrad, Bock darunter. Andere Seite genauso. Am Auto rütteln: Es bewegt sich nicht.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/PmQuqE4JJjw?start=316&amp;end=393&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video Y, Abschnitt 5:16 bis 6:33 abspielen">&#9654; Y · 5:16–6:33 <span class="dur">77 s</span></a><span class="cd">Hinten auf die Böcke, an den Markierungen am Schweller.</span></div><div class="chips"><button type="button" class="chip pic" data-bild="8">Bild 8</button></div></div></li><li><label class="sb"><input type="checkbox" id="n11a-6"><b>1a.6</b></label><div class="sc"><b>Räder ab</b> und flach unter die Schweller legen. Beide Bremsen fotografieren, bevor du etwas löst: Sattel, Federn, Handbremsseil.<div class="chips"><span class="chip bag in">Radschrauben in Beutel B-L und B-R</span></div></div></li></ol>
+    </div>
+    
+  </article>
+
+  <article class="step" id="s11b">
+    <div class="step-head"><span class="num">Schritt 1b</span><h3>Hinten links: Scheibe und Beläge</h3><label class="done"><input type="checkbox" id="nd11b">erledigt</label></div>
+    <div class="txt">
+<ol class="sub"><li><label class="sb"><input type="checkbox" id="n11b-1"><b>1b.1</b></label><div class="sc"><b>Handbremsseil aushängen.</b> Die Klammer am Seilhalter abziehen, den Hebel am Sattel in Pfeilrichtung drücken, das Seil aushängen und aus dem Halter nehmen.<div class="chips"><span class="chip bag in">Klammer in Beutel B-L</span></div></div></li><li><label class="sb"><input type="checkbox" id="n11b-2"><b>1b.2</b></label><div class="sc"><b>Sattelschrauben heraus,</b> oben und unten: Nuss 13 mm, mit dem flachen Maulschlüssel 15 mm am Führungsbolzen gegenhalten. Die alten kommen nicht wieder rein.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/kdx1BpiKb9I?start=94&amp;end=200&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video G, Abschnitt 1:34 bis 3:20 abspielen">&#9654; G · 1:34–3:20 <span class="dur">106 s</span></a><span class="cd">Sattelschrauben 13 mm, gegenhalten 15 mm, Sattel ab.</span></div><div class="chips"><span class="chip bin">Müll</span></div></div></li><li><label class="sb"><input type="checkbox" id="n11b-3"><b>1b.3</b></label><div class="sc"><b>Sattel aufhängen</b> mit Draht oder Kabelbinder an der Feder oder der Karosserie. Nie am Bremsschlauch hängen lassen, den Schlauch nicht knicken und nicht öffnen.</div></li><li><label class="sb"><input type="checkbox" id="n11b-4"><b>1b.4</b></label><div class="sc"><b>Alte Beläge</b> und ihre Haltefedern herausnehmen.<div class="chips"><span class="chip bin">Müll</span></div></div></li><li><label class="sb"><input type="checkbox" id="n11b-5"><b>1b.5</b></label><div class="sc"><b>Scheibe ab.</b> Die kleine Schraube in der Scheibe heraus (Kreuzschlitz oder Torx T30). Sitzt die Scheibe fest: Rostlöser an die Mitte, dann mit dem Gummihammer auf den Topf klopfen. Geht sie nicht am Träger vorbei: die 2 Trägerschrauben mit dem Innensechskant 8 mm heraus (Autodoc nennt 10 mm), den Inbus ganz einstecken.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/kdx1BpiKb9I?start=351&amp;end=459&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video G, Abschnitt 5:51 bis 7:39 abspielen">&#9654; G · 5:51–7:39 <span class="dur">108 s</span></a><span class="cd">Scheibenschraube heraus, Scheibe ab.</span></div><div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/kdx1BpiKb9I?start=459&amp;end=600&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video G, Abschnitt 7:39 bis 10:00 abspielen">&#9654; G · 7:39–10:00 <span class="dur">141 s</span></a><span class="cd">Nur falls nötig: Bremsträger abbauen.</span></div><div class="chips"><span class="chip bag in">Trägerschrauben in Beutel B-L</span><span class="chip bin">Müll</span></div></div></li><li><label class="sb"><input type="checkbox" id="n11b-6"><b>1b.6</b></label><div class="sc"><b>Säubern.</b> Die Nabe, auf der die Scheibe anliegt, mit der Drahtbürste blank, keine Paste darauf. Die Gleitstellen der Beläge im Träger blank bürsten und einen Hauch Bremsenpaste drauf. Nie Paste auf Belag oder Scheibe.</div></li><li><label class="sb"><input type="checkbox" id="n11b-7"><b>1b.7</b></label><div class="sc"><b>Neue Scheibe</b> beidseitig mit Bremsenreiniger entfetten, ab jetzt die Reibfläche nicht mehr anfassen. Aufsetzen, die neue Schraube mit 4 Nm. War der Träger ab: wieder dran, 80 Nm.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/kdx1BpiKb9I?start=1030&amp;end=1091&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video G, Abschnitt 17:10 bis 18:11 abspielen">&#9654; G · 17:10–18:11 <span class="dur">61 s</span></a><span class="cd">Neue Scheibe entfetten.</span></div><div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/kdx1BpiKb9I?start=1091&amp;end=1188&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video G, Abschnitt 18:11 bis 19:48 abspielen">&#9654; G · 18:11–19:48 <span class="dur">97 s</span></a><span class="cd">Scheibenschraube 4 Nm.</span></div><div class="chips"><span class="chip bag out">Trägerschrauben aus Beutel B-L</span></div></div></li><li><label class="sb"><input type="checkbox" id="n11b-8"><b>1b.8</b></label><div class="sc"><b>Kolben zurückdrehen.</b> Der Satz hat zwei Spindeln, „RH“ und „LH“. Die Drehrichtung ist für deinen Sattel nicht belegt. Mit einem Strich auf Kolben und Gehäuse testen: Die Spindel ist richtig, mit der der Kolben beim Drehen <b>hineingeht</b>. Am 13.12. ging es hinten mit „LH“ etwas, mit „RH“ gar nicht. Kommt der Kolben heraus, sofort stoppen. Die gebogene Platte sitzt auf dem runden Teil des Körpers am Bund und stützt sich gegenüber am Sattel ab. Den Adapter mit den 2 Zapfen in die Nuten des Kolbens setzen, den Körper des Rückstellers mit einem Schlüssel gegenhalten. Die Spindel in die Richtung drehen, in der sie nach vorn geht, und leicht drücken, bis der Kolben ganz drin ist. Nie nur drücken. Der Helfer schaut auf den Behälter: Er darf nicht überlaufen.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/kdx1BpiKb9I?start=600&amp;end=672&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video G, Abschnitt 10:00 bis 11:12 abspielen">&#9654; G · 10:00–11:12 <span class="dur">72 s</span></a><span class="cd">Kolben zurückdrehen (im Video im Uhrzeigersinn).</span></div><div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/kdx1BpiKb9I?start=857&amp;end=973&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video G, Abschnitt 14:17 bis 16:13 abspielen">&#9654; G · 14:17–16:13 <span class="dur">116 s</span></a><span class="cd">So setzt du den Rücksteller an.</span></div></div></li><li><label class="sb"><input type="checkbox" id="n11b-9"><b>1b.9</b></label><div class="sc"><b>Beläge rein.</b> Die Anlagefläche im Sattel mit Spiritus säubern. Neue Haltefedern in den Träger, die Beläge mit dem Reibbelag zur Scheibe. Hat ein Belag einen Pfeil: Er zeigt in Drehrichtung beim Vorwärtsfahren. Die Schutzfolie hinten abziehen.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/kdx1BpiKb9I?start=998&amp;end=1030&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video G, Abschnitt 16:38 bis 17:10 abspielen">&#9654; G · 16:38–17:10 <span class="dur">32 s</span></a><span class="cd">Haltefedern einsetzen.</span></div><div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/kdx1BpiKb9I?start=1188&amp;end=1229&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video G, Abschnitt 19:48 bis 20:29 abspielen">&#9654; G · 19:48–20:29 <span class="dur">41 s</span></a><span class="cd">Schutzfolie abziehen.</span></div></div></li><li><label class="sb"><input type="checkbox" id="n11b-10"><b>1b.10</b></label><div class="sc"><b>Sattel drauf,</b> die neuen Schrauben aus dem Belagsatz, mit 15 mm gegenhalten, 35 Nm.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/kdx1BpiKb9I?start=1229&amp;end=1283&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video G, Abschnitt 20:29 bis 21:23 abspielen">&#9654; G · 20:29–21:23 <span class="dur">54 s</span></a><span class="cd">Sattel mit 35 Nm.</span></div></div></li><li><label class="sb"><input type="checkbox" id="n11b-11"><b>1b.11</b></label><div class="sc"><b>Seil einhängen,</b> die Klammer einsetzen. Der Helfer tritt das Bremspedal 5-mal kräftig, bis es fest ist. Das Rad bleibt noch ab.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/kdx1BpiKb9I?start=1283&amp;end=1328&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video G, Abschnitt 21:23 bis 22:08 abspielen">&#9654; G · 21:23–22:08 <span class="dur">45 s</span></a><span class="cd">Pedal treten, Hinweise zum Einbremsen.</span></div><div class="chips"><span class="chip bag out">Klammer aus Beutel B-L</span></div></div></li></ol>
+    </div>
+    <div class="bag"><strong>Beutel B-L</strong><span>Radschrauben hinten links, die Klammer des Handbremsseils und, falls abgebaut, die 2 Trägerschrauben.</span></div>
+  </article>
+
+  <article class="step" id="s11c">
+    <div class="step-head"><span class="num">Schritt 1c</span><h3>Hinten rechts: genauso</h3><label class="done"><input type="checkbox" id="nd11c">erledigt</label></div>
+    <div class="txt">
+<ol class="sub"><li><label class="sb"><input type="checkbox" id="n11c-1"><b>1c.1</b></label><div class="sc"><b>Handbremsseil aushängen</b> wie 1b.1.<div class="chips"><span class="chip bag in">Klammer in Beutel B-R</span></div></div></li><li><label class="sb"><input type="checkbox" id="n11c-2"><b>1c.2</b></label><div class="sc"><b>Sattel ab:</b> 13 mm, mit 15 mm gegenhalten, Sattel aufhängen (1b.2, 1b.3).<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/gN8A_TTqDa8?start=68&amp;end=105&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video H, Abschnitt 1:08 bis 1:45 abspielen">&#9654; H · 1:08–1:45 <span class="dur">37 s</span></a><span class="cd">Sattelschrauben 13 mm, mit 15 mm gegenhalten.</span></div><div class="chips"><span class="chip bin">Müll</span></div></div></li><li><label class="sb"><input type="checkbox" id="n11c-3"><b>1c.3</b></label><div class="sc"><b>Beläge und Scheibe ab</b> wie 1b.4 und 1b.5, den Träger nur falls nötig.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/gN8A_TTqDa8?start=163&amp;end=198&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video H, Abschnitt 2:43 bis 3:18 abspielen">&#9654; H · 2:43–3:18 <span class="dur">35 s</span></a><span class="cd">Scheibenschraube heraus, Scheibe ab.</span></div><div class="chips"><span class="chip bag in">Trägerschrauben in Beutel B-R</span><span class="chip bin">Müll</span></div></div></li><li><label class="sb"><input type="checkbox" id="n11c-4"><b>1c.4</b></label><div class="sc"><b>Säubern</b> wie 1b.6.</div></li><li><label class="sb"><input type="checkbox" id="n11c-5"><b>1c.5</b></label><div class="sc"><b>Neue Scheibe</b> entfetten, aufsetzen, 4 Nm. War der Träger ab: 80 Nm (1b.7).<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/gN8A_TTqDa8?start=210&amp;end=240&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video H, Abschnitt 3:30 bis 4:00 abspielen">&#9654; H · 3:30–4:00 <span class="dur">30 s</span></a><span class="cd">Neue Scheibe aufsetzen, Schraube 4 Nm.</span></div></div></li><li><label class="sb"><input type="checkbox" id="n11c-6"><b>1c.6</b></label><div class="sc"><b>Kolben</b> zurückdrehen, Richtung wie auf der ersten Seite per Strich-Test, den Behälter im Blick (1b.8).</div></li><li><label class="sb"><input type="checkbox" id="n11c-7"><b>1c.7</b></label><div class="sc"><b>Beläge rein</b> wie 1b.9: Spiritus, Federn, Beläge, Folie ab.</div></li><li><label class="sb"><input type="checkbox" id="n11c-8"><b>1c.8</b></label><div class="sc"><b>Sattel</b> mit den neuen Schrauben, 35 Nm, gegenhalten (1b.10).<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/gN8A_TTqDa8?start=316&amp;end=364&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video H, Abschnitt 5:16 bis 6:04 abspielen">&#9654; H · 5:16–6:04 <span class="dur">48 s</span></a><span class="cd">Sattel ansetzen, 35 Nm.</span></div></div></li><li><label class="sb"><input type="checkbox" id="n11c-9"><b>1c.9</b></label><div class="sc"><b>Seil einhängen,</b> Klammer einsetzen.<div class="chips"><span class="chip bag out">Klammer aus Beutel B-R</span></div></div></li></ol>
+    </div>
+    <div class="bag"><strong>Beutel B-R</strong><span>Radschrauben hinten rechts, die Klammer des Handbremsseils und, falls abgebaut, die 2 Trägerschrauben.</span></div>
+  </article>
+
+  <article class="step" id="s11d">
+    <div class="step-head"><span class="num">Schritt 1d</span><h3>Bremse prüfen, Räder hinten an</h3><label class="done"><input type="checkbox" id="nd11d">erledigt</label></div>
+    <div class="pair">
+      <figure>
+        <svg class="fig" viewBox="0 0 400 240" role="img" aria-label="Rad mit fünf Radschrauben und der Reihenfolge über Kreuz">
+          <circle class="p" cx="200" cy="120" r="100"/><circle class="o" cx="200" cy="120" r="84"/><circle class="p" cx="200" cy="120" r="26"/>
+          <path class="dash" d="M200 62L234 167L145 102H255L166 167z"/>
+          <circle class="num-b" cx="200" cy="62" r="13"/><text class="num-t" x="200" y="66.5" text-anchor="middle">1</text>
+          <circle class="num-b" cx="234" cy="167" r="13"/><text class="num-t" x="234" y="171.5" text-anchor="middle">2</text>
+          <circle class="num-b" cx="145" cy="102" r="13"/><text class="num-t" x="145" y="106.5" text-anchor="middle">3</text>
+          <circle class="num-b" cx="255" cy="102" r="13"/><text class="num-t" x="255" y="106.5" text-anchor="middle">4</text>
+          <circle class="num-b" cx="166" cy="167" r="13"/><text class="num-t" x="166" y="171.5" text-anchor="middle">5</text>
+          <text x="14" y="24">Radschrauben</text><text class="t-mut" x="14" y="40">über Kreuz</text>
+        </svg>
+        <figcaption><b>Bild R.</b> Reihenfolge beim Anziehen der fünf Radschrauben.</figcaption>
+      </figure>
+      <div class="txt">
+<ol class="sub"><li><label class="sb"><input type="checkbox" id="n11d-1"><b>1d.1</b></label><div class="sc"><b>Pedal treten,</b> mindestens 5-mal kräftig, bis es hoch und fest steht. Vorher das Auto nie bewegen.</div></li><li><label class="sb"><input type="checkbox" id="n11d-2"><b>1d.2</b></label><div class="sc"><b>Bremsflüssigkeit:</b> Der Stand liegt zwischen MIN und MAX. Darunter: mit neuer Bremsflüssigkeit der Sorte vom Deckel bis knapp unter MAX, nicht mit der abgesaugten. Deckel fest zu.</div></li><li><label class="sb"><input type="checkbox" id="n11d-3"><b>1d.3</b></label><div class="sc"><b>Handbremse</b> 3-mal anziehen und lösen. Gelöst drehen sich beide Hinterräder von Hand, leichtes Schleifen ist normal. Angezogen stehen beide fest. Der Hebel am Sattel hebt bei gelöster Handbremse knapp vom Anschlag ab, links und rechts zusammen 1 bis 3 mm (Handbuch).</div></li><li><label class="sb"><input type="checkbox" id="n11d-4"><b>1d.4</b></label><div class="sc"><b>Grundeinstellung</b> der Handbremse nach neuen Scheiben macht die Werkstatt (Teil 6). Halten die Räder bei angezogener Handbremse nicht: nicht fahren, Foto an mich.</div></li><li><label class="sb"><input type="checkbox" id="n11d-5"><b>1d.5</b></label><div class="sc"><b>Räder dran,</b> Heck anheben, Böcke heraus, ablassen, Handbremse an. Die Radschrauben über Kreuz mit 120 Nm. Keile weg, Gang raus.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/4nOl9yMHEMQ?start=504&amp;end=516&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video I, Abschnitt 8:24 bis 8:36 abspielen">&#9654; I · 8:24–8:36 <span class="dur">12 s</span></a><span class="cd">Radschrauben über Kreuz, 120 Nm.</span></div><div class="chips"><button type="button" class="chip pic" data-bild="R">Bild R</button><button type="button" class="chip pic" data-bild="8">Bild 8</button><span class="chip bag out">aus Beutel B-L und B-R</span></div></div></li><li><label class="sb"><input type="checkbox" id="n11d-6"><b>1d.6</b></label><div class="sc"><b>Entsorgen:</b> alte Scheiben zum Schrott, abgesaugte Bremsflüssigkeit zur Schadstoffannahme. Bremsprobe und Einbremsen kommen bei der Probefahrt (Teil 5).<div class="chips"><span class="chip bin">Müll</span></div></div></li></ol>
+      </div>
+    </div>
+    
+  </article>
+
+</section>
+
+<section class="topic" id="t2" aria-labelledby="h-t2">
+  <div class="topic-head">
+    <span class="eyebrow">Teil 2 · nach Teil 1</span>
+    <h2 id="h-t2">Kühlmittel, Ölstand, Service-Anzeige</h2>
+    <p>Nach der Bremse steht das Auto wieder eben auf allen vier Rädern. Jetzt prüfst du Kühlmittel und Öl am kalten Motor und stellst die Service-Anzeige zurück.</p>
+  </div>
+
+  <article class="step" id="skalt">
+    <div class="step-head"><span class="num">Schritt 2a</span><h3>Kühlmittel kalt prüfen</h3><label class="done"><input type="checkbox" id="ndkalt">erledigt</label></div>
+    <div class="pair">
+      <figure id="figkm">
+        <svg class="fig" viewBox="0 0 400 240" role="img" aria-label="Kühlmittel-Ausgleichsbehälter mit den Markierungen min und max">
+          <circle class="p" cx="150" cy="130" r="82"/>
+          <path style="fill:var(--accent-soft);stroke:none" d="M71 108A82 82 0 1 0 229 108z"/>
+          <circle class="o" cx="150" cy="130" r="82"/>
+          <rect class="soft" x="126" y="30" width="48" height="22" rx="5"/>
+          <path class="arr-fg" d="M60 108H250M70 160H250"/>
+          <text x="258" y="113">max</text><text x="258" y="165">min</text>
+          <text class="t-acc" x="186" y="24">Deckel</text>
+          <text class="t-mut" x="258" y="200">kalt: zwischen</text><text class="t-mut" x="258" y="215">min und max</text>
+          <text class="t-mut" x="258" y="132">warm: an max</text>
+        </svg>
+        <figcaption><b>Bild K.</b> Füllstand im Ausgleichsbehälter. Manche Behälter haben statt zwei Strichen ein schraffiertes Feld.</figcaption>
+      </figure>
+      <div class="txt">
+<ol class="sub"><li><label class="sb"><input type="checkbox" id="nkalt-1"><b>2a.1</b></label><div class="sc"><b>Nur kalt.</b> Nach dem Warmlaufen noch einmal prüfen, am kalten Motor vor dem ersten Start des Tages. Warm steht der Behälter unter Druck.<div class="chips"><button type="button" class="chip pic" data-bild="K">Bild K</button></div></div></li><li><label class="sb"><input type="checkbox" id="nkalt-2"><b>2a.2</b></label><div class="sc"><b>Ablesen.</b> Kalt steht der Stand im schraffierten Feld, zwischen min und max.<div class="chips"><button type="button" class="chip pic" data-bild="K">Bild K</button></div></div></li><li><label class="sb"><input type="checkbox" id="nkalt-3"><b>2a.3</b></label><div class="sc"><b>Auffüllen,</b> wenn er darunter steht: Deckel langsam auf, mit dem fertig gemischten Kühlmittel bis zur oberen Kante des Feldes. Deckel fest zu.<div class="chips"><button type="button" class="chip pic" data-bild="K">Bild K</button></div></div></li></ol>
+      </div>
+    </div>
+    
+  </article>
+
+  <article class="step" id="s9c">
+    <div class="box note" style="margin-top:0"><strong class="tag">Auf ebenem Boden</strong><p>Erst wenn das Auto nach Teil 1 wieder auf allen vier Rädern steht. Steht es schief, zeigt der Messstab falsch. Den Motor startest du erst nach 2a und dem Messen.</p></div><div class="step-head"><span class="num">Schritt 2b</span><h3>Ölstand prüfen, Service-Anzeige zurückstellen</h3><label class="done"><input type="checkbox" id="nd9c">erledigt</label></div>
+    <div class="pair">
+      <figure id="figo6">
+        <svg class="fig" viewBox="0 0 400 240" role="img" aria-label="Schema: Kombiinstrument mit Uhr-Knopf links und Tageskilometer-Knopf rechts">
+          <rect class="soft" x="10" y="10" width="380" height="190" rx="30"/>
+          <circle class="p" cx="110" cy="100" r="70"/>
+          <circle class="p" cx="290" cy="100" r="70"/>
+          <rect class="o" x="160" y="150" width="80" height="26" rx="4"/>
+          <text class="t-acc" x="200" y="168" text-anchor="middle">SERVICE</text>
+          <circle class="o" cx="60" cy="178" r="10"/>
+          <circle class="o" cx="340" cy="178" r="10"/>
+          <text class="t-mut" x="110" y="104" text-anchor="middle">Drehzahlmesser</text>
+          <text class="t-mut" x="290" y="104" text-anchor="middle">Tacho</text>
+          <text class="t-acc" x="14" y="226">Uhr-Knopf: nach rechts drehen</text>
+          <text class="t-acc" x="386" y="226" text-anchor="end">Tageskilometer: halten</text>
+        </svg>
+        <figcaption><b>Bild O6.</b> Kombiinstrument, schematisch. Rechts der Knopf für die Tageskilometer, links der Knopf für die Uhr. So steht es im Handbuch und so zeigt es Video V.</figcaption>
+      </figure>
+      <div class="txt">
+<ol class="sub"><li><label class="sb"><input type="checkbox" id="n9c-1"><b>2b.1</b></label><div class="sc"><b>Kalt und eben.</b> Das Auto steht eben auf allen vier Rädern, der Motor ist kalt. Am besten vor dem ersten Start des Tages.</div></li><li><label class="sb"><input type="checkbox" id="n9c-2"><b>2b.2</b></label><div class="sc"><b>Messen.</b> Messstab ziehen, abwischen, ganz einstecken, wieder ziehen. Im schraffierten Feld: alles gut. Zwischen Min und dem Feld: höchstens 0,5 Liter nachfüllen. Nie über Max.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/UhRk6-wjC-k?start=407&amp;end=441&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video N, Abschnitt 6:47 bis 7:21 abspielen">&#9654; N · 6:47–7:21 <span class="dur">34 s</span></a><span class="cd">Messstab ablesen, das Feld ist etwa ein Liter.</span></div><div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/HOOZX4IJapc?start=77&amp;end=139&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video X, Abschnitt 1:17 bis 2:19 abspielen">&#9654; X · 1:17–2:19 <span class="dur">62 s</span></a><span class="cd">Messstab ziehen, abwischen, ablesen.</span></div></div></li><li><label class="sb"><input type="checkbox" id="n9c-3"><b>2b.3</b></label><div class="sc"><b>Nachfüllen.</b> Beim Ölwechsel hast du erst 4,0 von 4,3 Litern eingefüllt. In kleinen Schritten von etwa 0,1 Liter, 2 Minuten warten, neu messen. Ziel: knapp unter Max. Den Rest im Kanister aufheben.</div></li><li><label class="sb"><input type="checkbox" id="n9c-4"><b>2b.4</b></label><div class="sc"><b>Dicht?</b> Motor kurz starten, die Öldrucklampe geht aus, Motor aus. Mit der Lampe von unten: Ablassschraube und Ölfilterdeckel sind trocken.</div></li><li><label class="sb"><input type="checkbox" id="n9c-5"><b>2b.5</b></label><div class="sc"><b>Service-Anzeige zurückstellen.</b> Zündung aus. Den rechten Knopf (Tageskilometer) gedrückt halten und die Zündung einschalten. Loslassen. Den linken Knopf (Uhr) nach rechts drehen. Zündung aus. Kontrolle: Zündung an, keine Service-Meldung mehr.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/17t3nR5y1sU?start=46&amp;end=65&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video V, Abschnitt 0:46 bis 1:05 abspielen">&#9654; V · 0:46–1:05 <span class="dur">19 s</span></a><span class="cd">Rechten Knopf halten, Zündung an, linken Knopf nach rechts drehen.</span></div><div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/17t3nR5y1sU?start=62&amp;end=84&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video V, Abschnitt 1:02 bis 1:24 abspielen">&#9654; V · 1:02–1:24 <span class="dur">22 s</span></a><span class="cd">Kontrolle: Die Anzeige ist weg.</span></div><div class="chips"><button type="button" class="chip pic" data-bild="O6">Bild O6</button></div></div></li><li><label class="sb"><input type="checkbox" id="n9c-6"><b>2b.6</b></label><div class="sc"><b>Kommt die Meldung wieder:</b> den Vorgang noch einmal. Nicht belegt ist, ob „OIL“ und „INSP“ einzeln zurückgestellt werden <span class="q">?</span> Steht im Serviceheft „LongLife“: Das Tasten-Verfahren stellt laut zwei Ratgeberseiten auf das feste Intervall um, 15 000 km oder ein Jahr. Mit deinem Öl ist das kein Problem. Wer LongLife behalten will, lässt es in der Werkstatt einstellen.</div></li></ol>
+      </div>
+    </div>
+    
+  </article>
+
+</section>
+
+<section class="topic" id="t3" aria-labelledby="h-t3">
+  <div class="topic-head">
+    <span class="eyebrow">Teil 3 · vorn von oben</span>
+    <h2 id="h-t3">Luftfilter, Innenraumfilter, Kraftstofffilter</h2>
+    <p>Alle drei tauschst du von oben, das Auto steht auf den Rädern. Der Kraftstofffilter kommt zuletzt, weil der Motor danach anspringen muss.</p>
+  </div>
+  <div class="ov" data-sym="top" data-on="filter,air" data-cap="&lt;b&gt;Bild O.&lt;/b&gt; Motorraum von oben. Blau: der Kraftstofffilter auf der Beifahrerseite und der Luftfilterkasten. Der Innenraumfilter sitzt vor der Windschutzscheibe auf der Beifahrerseite."></div>
+  <article class="step" id="s8d">
+    <div class="box note" style="margin-top:0"><strong class="tag">Hinweis</strong><p>Für den Luftfilter beim Pumpe-Düse-Motor habe ich keine Handbuchseite gefunden. Der Ablauf folgt Video R, gezeigt an einem Golf 4 1.9 TDI.</p></div><div class="step-head"><span class="num">Schritt 3a</span><h3>Luftfilter tauschen</h3><label class="done"><input type="checkbox" id="nd8d">erledigt</label></div>
+    <div class="txt">
+<div class="tools"><strong>Werkzeug für diesen Schritt</strong><ul><li>Kreuzschlitz-Schraubendreher, Wasserpumpenzange oder Schraubendreher für die Schelle</li><li>Lappen oder Staubsauger</li><li>Luftfilter MANN C 37 153</li></ul></div>
+<ol class="sub"><li><label class="sb"><input type="checkbox" id="n8d-1"><b>3a.1</b></label><div class="sc"><b>Schlauch ab.</b> Zündung aus. Am großen schwarzen Kasten auf der Fahrerseite die Schelle am dicken Ansaugschlauch lösen und den Schlauch abziehen.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/WicE4D4Pbtk?start=65&amp;end=76&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video R, Abschnitt 1:05 bis 1:16 abspielen">&#9654; R · 1:05–1:16 <span class="dur">11 s</span></a><span class="cd">Schelle lösen, Ansaugschlauch ab.</span></div><div class="chips"><button type="button" class="chip pic" data-bild="O">Bild O</button></div></div></li><li><label class="sb"><input type="checkbox" id="n8d-2"><b>3a.2</b></label><div class="sc"><b>Stecker</b> vom Luftmassenmesser abziehen: die Haltenase drücken, am Stecker ziehen, nie am Kabel.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/WicE4D4Pbtk?start=73&amp;end=90&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video R, Abschnitt 1:13 bis 1:30 abspielen">&#9654; R · 1:13–1:30 <span class="dur">17 s</span></a><span class="cd">Stecker vom Luftmassenmesser.</span></div></div></li><li><label class="sb"><input type="checkbox" id="n8d-3"><b>3a.3</b></label><div class="sc"><b>Deckel ab.</b> 2 Schrauben lösen, den Deckel hinten aus den Haltebügeln heben, die kleine Leitung hinten abziehen. Den Luftmassenmesser innen nicht anfassen.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/WicE4D4Pbtk?start=87&amp;end=107&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video R, Abschnitt 1:27 bis 1:47 abspielen">&#9654; R · 1:27–1:47 <span class="dur">20 s</span></a><span class="cd">Zwei Schrauben, Bügel, Leitung, Deckel ab.</span></div></div></li><li><label class="sb"><input type="checkbox" id="n8d-4"><b>3a.4</b></label><div class="sc"><b>Filter tauschen.</b> Den alten heraus, den neuen MANN C 37 153 daneben: gleich groß. Den Kasten unten säubern, nichts in die Öffnung zum Motor fallen lassen. Den neuen einsetzen, die Dichtung liegt rundum im Sitz.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/WicE4D4Pbtk?start=104&amp;end=142&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video R, Abschnitt 1:44 bis 2:22 abspielen">&#9654; R · 1:44–2:22 <span class="dur">38 s</span></a><span class="cd">Alten Filter heraus, vergleichen.</span></div><div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/WicE4D4Pbtk?start=139&amp;end=159&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video R, Abschnitt 2:19 bis 2:39 abspielen">&#9654; R · 2:19–2:39 <span class="dur">20 s</span></a><span class="cd">Kasten säubern, neuen einsetzen.</span></div><div class="chips"><span class="chip bin">Müll</span></div></div></li><li><label class="sb"><input type="checkbox" id="n8d-5"><b>3a.5</b></label><div class="sc"><b>Zusammenbauen.</b> Deckel in die Bügel, Leitung hinten an, 2 Schrauben fest. Den Stecker aufstecken, bis er einrastet. Ansaugschlauch drauf, Schelle fest, rundum kein Spalt.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/WicE4D4Pbtk?start=156&amp;end=176&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video R, Abschnitt 2:36 bis 2:56 abspielen">&#9654; R · 2:36–2:56 <span class="dur">20 s</span></a><span class="cd">Deckel einhängen, Leitung, Schrauben.</span></div><div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/WicE4D4Pbtk?start=173&amp;end=202&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video R, Abschnitt 2:53 bis 3:22 abspielen">&#9654; R · 2:53–3:22 <span class="dur">29 s</span></a><span class="cd">Stecker und Ansaugschlauch wieder dran.</span></div></div></li></ol>
+    </div>
+    
+  </article>
+
+  <article class="step" id="s8e">
+    <div class="step-head"><span class="num">Schritt 3b</span><h3>Innenraumfilter tauschen</h3><label class="done"><input type="checkbox" id="nd8e">erledigt</label></div>
+    <div class="txt">
+<div class="tools"><strong>Werkzeug für diesen Schritt</strong><ul><li>Kreuzschlitz-Schraubendreher</li><li>Staubsauger</li><li>Innenraumfilter MANN CUK 2862</li></ul></div>
+<ol class="sub"><li><label class="sb"><input type="checkbox" id="n8e-1"><b>3b.1</b></label><div class="sc"><b>Finden.</b> Motorhaube auf: Der Filter sitzt vor der Windschutzscheibe auf der Beifahrerseite unter einer Abdeckung.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/pmXUFC-gShs?start=49&amp;end=68&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video U, Abschnitt 0:49 bis 1:08 abspielen">&#9654; U · 0:49–1:08 <span class="dur">19 s</span></a><span class="cd">Wo der Filter sitzt.</span></div></div></li><li><label class="sb"><input type="checkbox" id="n8e-2"><b>3b.2</b></label><div class="sc"><b>Öffnen.</b> Die Gummidichtung an der Kante nur in diesem Bereich von Hand abziehen, die Schrauben der Abdeckung lösen (im Video 4).<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/pmXUFC-gShs?start=65&amp;end=83&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video U, Abschnitt 1:05 bis 1:23 abspielen">&#9654; U · 1:05–1:23 <span class="dur">18 s</span></a><span class="cd">Dichtung ab, 4 Schrauben.</span></div></div></li><li><label class="sb"><input type="checkbox" id="n8e-3"><b>3b.3</b></label><div class="sc"><b>Vorsicht Scheibe:</b> Die große Abdeckung vor der Scheibe nicht weit anheben, sonst kann die Frontscheibe Schaden nehmen (so steht es bei Hella). Die Filterabdeckung nach vorn herausziehen, den Rahmen mit dem Filter heraus.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/pmXUFC-gShs?start=80&amp;end=116&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video U, Abschnitt 1:20 bis 1:56 abspielen">&#9654; U · 1:20–1:56 <span class="dur">36 s</span></a><span class="cd">Abdeckung heraus, Rahmen mit Filter heraus.</span></div></div></li><li><label class="sb"><input type="checkbox" id="n8e-4"><b>3b.4</b></label><div class="sc"><b>Tauschen.</b> Laub und Schmutz heraussaugen. Den alten fotografieren, auch den Pfeil für die Luftrichtung. Den neuen MANN CUK 2862 genauso herum einsetzen.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/pmXUFC-gShs?start=136&amp;end=172&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video U, Abschnitt 2:16 bis 2:52 abspielen">&#9654; U · 2:16–2:52 <span class="dur">36 s</span></a><span class="cd">Luftrichtung beachten, einsetzen.</span></div><div class="chips"><span class="chip bin">Müll</span></div></div></li><li><label class="sb"><input type="checkbox" id="n8e-5"><b>3b.5</b></label><div class="sc"><b>Zu.</b> Abdeckung einsetzen, bis sie einrastet, die Schrauben nur handfest, sie sitzen in Kunststoff. Die Gummidichtung wieder aufdrücken.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/pmXUFC-gShs?start=169&amp;end=194&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video U, Abschnitt 2:49 bis 3:14 abspielen">&#9654; U · 2:49–3:14 <span class="dur">25 s</span></a><span class="cd">Abdeckung fest, Dichtung drauf.</span></div></div></li><li><label class="sb"><input type="checkbox" id="n8e-6"><b>3b.6</b></label><div class="sc"><b>Probe,</b> wenn die Batterie dran ist: Zündung an, Gebläse auf höchster Stufe. Die Luft kommt kräftig, nichts klappert.</div></li></ol>
+    </div>
+    
+  </article>
+
+  <article class="step" id="s8c">
+    <div class="step-head"><span class="num">Schritt 3c</span><h3>Kraftstofffilter tauschen</h3><label class="done"><input type="checkbox" id="nd8c">erledigt</label></div>
+    <div class="pair">
+      <figure id="figo3">
+        <svg class="fig" viewBox="0 0 400 300" role="img" aria-label="Schema: Kraftstofffilter mit Regelventil, Halteklammer, Schläuchen und Halteschelle">
+          <rect class="p" x="40" y="80" width="100" height="180" rx="14"/>
+          <rect class="o" x="66" y="40" width="48" height="40" rx="6"/>
+          <rect class="o" x="60" y="68" width="60" height="8" rx="3"/>
+          <path class="o" style="fill:none;stroke-width:9;stroke-linecap:round" d="M114 52C140 48 150 36 164 30"/>
+          <path class="soft" style="fill:none;stroke-width:9;stroke-linecap:round" d="M136 104C156 104 164 98 176 90"/>
+          <path class="soft" style="fill:none;stroke-width:9;stroke-linecap:round" d="M44 104C26 104 18 98 8 90"/>
+          <rect class="soft" x="32" y="170" width="116" height="16" rx="5"/>
+          <circle class="o" cx="156" cy="178" r="7"/>
+          <path class="arr-fg" d="M168 30H196M122 72H196M180 96H196M164 178H196"/>
+          <text class="t-acc" x="200" y="35">Regelventil</text>
+          <text class="t-acc" x="200" y="77">Halteklammer</text>
+          <text class="t-mut" x="200" y="101">Schläuche:</text>
+          <text class="t-mut" x="200" y="119">weiß = vom Tank</text>
+          <text class="t-mut" x="200" y="137">blau = Rücklauf</text>
+          <text class="t-acc" x="200" y="183">Halteschelle</text>
+          <text class="t-mut" x="54" y="226">Filter</text>
+          <text class="t-mut" x="40" y="292">Schema, vereinfacht</text>
+        </svg>
+        <figcaption><b>Bild O3.</b> Kraftstofffilter am Innenkotflügel auf der Beifahrerseite, nahe dem Kühlmittel-Ausgleichsbehälter. Laut Handbuch ist der Vorlauf vom Tank weiß markiert, der Rücklauf blau. Die Formen sind vereinfacht.</figcaption>
+      </figure>
+      <div class="txt">
+<div class="tools"><strong>Werkzeug für diesen Schritt</strong><ul><li>Wasserpumpenzange, Kreuzschlitz-Schraubendreher, kleiner Schlitzschraubendreher</li><li>Malerkrepp und Stift, Handy für Fotos</li><li>Etwa 0,5 l sauberer Diesel, sauberer Trichter, Schale, Lappen, Handschuhe</li><li>Kraftstofffilter MANN WK 853/3 x</li></ul></div>
+<ol class="sub"><li><label class="sb"><input type="checkbox" id="n8c-1"><b>3c.1</b></label><div class="sc"><b>Vorbereiten.</b> Zündung aus. Nicht rauchen, kein offenes Licht. Diesel greift Gummi an: Kühlmittelschläuche und Riemen mit Lappen abdecken, jeden Tropfen sofort wegwischen. Schale und Lappen um den Filter.<div class="chips"><button type="button" class="chip pic" data-bild="O">Bild O</button><button type="button" class="chip pic" data-bild="O3">Bild O3</button></div></div></li><li><label class="sb"><input type="checkbox" id="n8c-2"><b>3c.2</b></label><div class="sc"><b>Fotos und Nummern.</b> Der Filter sitzt am Innenkotflügel auf der Beifahrerseite, nahe dem Ausgleichsbehälter. Alle Schläuche von oben fotografieren, jeden Schlauch und seinen Anschluss mit Krepp gleich nummerieren. Laut Handbuch ist der Vorlauf vom Tank weiß markiert, der Rücklauf blau.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/7Z8B_cJeyA4?start=56&amp;end=76&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video P, Abschnitt 0:56 bis 1:16 abspielen">&#9654; P · 0:56–1:16 <span class="dur">20 s</span></a><span class="cd">Wo der Filter sitzt.</span></div><div class="chips"><button type="button" class="chip pic" data-bild="O3">Bild O3</button></div></div></li><li><label class="sb"><input type="checkbox" id="n8c-3"><b>3c.3</b></label><div class="sc"><b>Regelventil ab.</b> Die Halteklammer oben abziehen, das Ventil mit seinen Schläuchen nach oben abziehen und zur Seite legen.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/lpsNnopt8jU?start=169&amp;end=195&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video Q, Abschnitt 2:49 bis 3:15 abspielen">&#9654; Q · 2:49–3:15 <span class="dur">26 s</span></a><span class="cd">Nach der Klammer das Ventil nach oben abziehen.</span></div></div></li><li><label class="sb"><input type="checkbox" id="n8c-4"><b>3c.4</b></label><div class="sc"><b>Schläuche ab.</b> Die Schellen mit der Wasserpumpenzange zusammendrücken und zurückschieben, den Schlauch drehend abziehen, nicht knicken.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/7Z8B_cJeyA4?start=73&amp;end=91&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video P, Abschnitt 1:13 bis 1:31 abspielen">&#9654; P · 1:13–1:31 <span class="dur">18 s</span></a><span class="cd">Schelle zusammendrücken, Schlauch abziehen.</span></div><div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/lpsNnopt8jU?start=93&amp;end=172&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video Q, Abschnitt 1:33 bis 2:52 abspielen">&#9654; Q · 1:33–2:52 <span class="dur">79 s</span></a><span class="cd">Schellen lösen und Schläuche abziehen.</span></div></div></li><li><label class="sb"><input type="checkbox" id="n8c-5"><b>3c.5</b></label><div class="sc"><b>Filter heraus.</b> Die Schraube der Halteschelle lösen, den Filter nach oben heraus und aufrecht in die Schale stellen, er ist voll Diesel.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/7Z8B_cJeyA4?start=88&amp;end=111&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video P, Abschnitt 1:28 bis 1:51 abspielen">&#9654; P · 1:28–1:51 <span class="dur">23 s</span></a><span class="cd">Halteschelle lösen, Filter heraus.</span></div><div class="chips"><span class="chip bin">Müll</span></div></div></li><li><label class="sb"><input type="checkbox" id="n8c-6"><b>3c.6</b></label><div class="sc"><b>Vergleichen, O-Ring.</b> Neuer Filter MANN WK 853/3 x: Anschlüsse an derselben Stelle. Den O-Ring am Regelventil tauschen (Handbuch: immer neu), den neuen mit etwas Diesel benetzen. Liegt keiner bei: Foto an mich, nichts einbauen.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/7Z8B_cJeyA4?start=128&amp;end=166&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video P, Abschnitt 2:08 bis 2:46 abspielen">&#9654; P · 2:08–2:46 <span class="dur">38 s</span></a><span class="cd">Alt und neu vergleichen.</span></div><div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/7Z8B_cJeyA4?start=163&amp;end=205&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video P, Abschnitt 2:43 bis 3:25 abspielen">&#9654; P · 2:43–3:25 <span class="dur">42 s</span></a><span class="cd">O-Ringe am Regelventil tauschen.</span></div></div></li><li><label class="sb"><input type="checkbox" id="n8c-7"><b>3c.7</b></label><div class="sc"><b>Einsetzen</b> und die Schraube der Halteschelle festziehen, bis sich der Filter nicht mehr dreht.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/7Z8B_cJeyA4?start=202&amp;end=217&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video P, Abschnitt 3:22 bis 3:37 abspielen">&#9654; P · 3:22–3:37 <span class="dur">15 s</span></a><span class="cd">Filter in den Halter, Schelle fest.</span></div></div></li><li><label class="sb"><input type="checkbox" id="n8c-8"><b>3c.8</b></label><div class="sc"><b>Mit Diesel füllen,</b> durch einen Anschluss mit sauberem Trichter, bis der Filter randvoll ist. Das verlangt das Handbuch, dann springt der Motor schneller an.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/7Z8B_cJeyA4?start=214&amp;end=241&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video P, Abschnitt 3:34 bis 4:01 abspielen">&#9654; P · 3:34–4:01 <span class="dur">27 s</span></a><span class="cd">Vor der letzten Leitung mit Diesel füllen.</span></div><div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/lpsNnopt8jU?start=201&amp;end=268&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video Q, Abschnitt 3:21 bis 4:28 abspielen">&#9654; Q · 3:21–4:28 <span class="dur">67 s</span></a><span class="cd">Vorgefüllten Filter einsetzen.</span></div></div></li><li><label class="sb"><input type="checkbox" id="n8c-9"><b>3c.9</b></label><div class="sc"><b>Anschließen.</b> Das Regelventil kräftig eindrücken, sein Pfeil zeigt zum Tank, die Klammer einrasten. Die Schläuche nach deinen Nummern bis zum Anschlag aufschieben, Schellen darüber, an jedem ziehen.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/lpsNnopt8jU?start=265&amp;end=294&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video Q, Abschnitt 4:25 bis 4:54 abspielen">&#9654; Q · 4:25–4:54 <span class="dur">29 s</span></a><span class="cd">Ventil eindrücken, Klammer einrasten.</span></div><div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/lpsNnopt8jU?start=312&amp;end=347&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video Q, Abschnitt 5:12 bis 5:47 abspielen">&#9654; Q · 5:12–5:47 <span class="dur">35 s</span></a><span class="cd">Schellen drauf, Schlauch bis zum Anschlag.</span></div><div class="chips"><button type="button" class="chip pic" data-bild="O3">Bild O3</button></div></div></li><li><label class="sb"><input type="checkbox" id="n8c-10"><b>3c.10</b></label><div class="sc"><b>Starten.</b> Er darf länger orgeln: höchstens 10 Sekunden am Stück, dann 30 Sekunden Pause. Läuft er: eine Minute Leerlauf, alle Anschlüsse trocken. Springt er nach 4 Versuchen nicht an: aufhören, Foto an mich.<div class="clip"><a class="ts" href="https://www.youtube-nocookie.com/embed/7Z8B_cJeyA4?start=238&amp;end=249&amp;rel=0&amp;autoplay=1" target="_blank" rel="noopener" aria-label="Video P, Abschnitt 3:58 bis 4:09 abspielen">&#9654; P · 3:58–4:09 <span class="dur">11 s</span></a><span class="cd">Klammer drin, Motor kurz laufen lassen.</span></div></div></li><li><label class="sb"><input type="checkbox" id="n8c-11"><b>3c.11</b></label><div class="sc"><b>Entsorgen:</b> alten Filter und Diesel-Lappen in eine Tüte, zum Wertstoffhof.</div></li></ol>
+      </div>
+    </div>
+    <div class="box warn"><strong class="tag">Sauberkeit</strong><p>Schmutz im Diesel kann die Pumpe-Düse-Elemente beschädigen. Offene Anschlüsse nicht anfassen und nicht auf den Boden legen.</p></div>
+  </article>
+
+</section>
+
+<section class="topic" id="t4" aria-labelledby="h-t4">
+  <div class="topic-head">
+    <span class="eyebrow">Teil 4 · nach Teil 3</span>
+    <h2 id="h-t4">Zettel und Serviceheft</h2>
+    <p>Jetzt trägst du Zahnriemenwechsel und Ölwechsel ein: auf den Aufkleber im Motorraum, auf die Zettel und ins Serviceheft.</p>
+  </div>
+
+  <article class="step" id="szett">
+    <div class="step-head"><span class="num">Schritt 4</span><h3>Zahnriemen und Ölwechsel eintragen</h3><label class="done"><input type="checkbox" id="ndzett">erledigt</label></div>
+    <div class="txt">
+<div class="tools"><strong>Werkzeug für diesen Schritt</strong><ul><li>Weißer Lackstift, wasserfester Stift</li><li>Druckverschlussbeutel, Kabelbinder</li><li>Serviceheft</li></ul></div>
+<ol class="sub"><li><label class="sb"><input type="checkbox" id="nzett-1"><b>4.1</b></label><div class="sc"><b>Kilometerstand</b> vom Tacho ablesen und notieren. Das Datum ist der Tag, an dem der Zahnriemen drin war.</div></li><li><label class="sb"><input type="checkbox" id="nzett-2"><b>4.2</b></label><div class="sc"><b>VW-Aufkleber im Motorraum.</b> Dort klebt der Zahnriemen-Aufkleber 059 010 158 A mit dem alten Eintrag (gelesen etwa 2009 bei 120 752 km, dein Foto vom 22.11.). Ist noch ein Feld frei: Datum und Kilometerstand mit wasserfestem Stift eintragen. Ist kein Feld frei: den alten Eintrag nicht überkleben, der Zettel unten reicht. Auf dem Aufkleber steht „alle 120 000 km“, dein Serviceheft sagt für Pumpe-Düse 90 000 km. Es gilt das Serviceheft.</div></li><li><label class="sb"><input type="checkbox" id="nzett-3"><b>4.3</b></label><div class="sc"><b>Zahnriemenschutz.</b> Mit dem weißen Lackstift oben auf den Zahnriemenschutz „ZR + WaPu“, Datum und Kilometerstand. Die Stelle vorher entfetten.</div></li><li><label class="sb"><input type="checkbox" id="nzett-4"><b>4.4</b></label><div class="sc"><b>Zahnriemen-Zettel</b> mit dem Text unten schreiben, in einen Druckverschlussbeutel und mit Kabelbinder vorn am Schlossträger festmachen, weit weg von Riemen und Auspuff.<div class="box note" style="margin-top:.6em"><strong class="tag">Text für den Zettel</strong><p style="font-family:ui-monospace,Consolas,monospace;line-height:1.6">ZAHNRIEMEN GEWECHSELT<br>Datum: ________ &nbsp; km-Stand: ________<br>Zahnriemensatz SKF VKMC 01250-1: Zahnriemen, Spannrolle, Umlenkrolle, Wasserpumpe<br>Keilrippenriemen Gates 6DPK1195<br>Kühlmittel G12+ (febi 172010)<br>Nächster Wechsel: bei ________ km oder ________</p><p><b>Nächster Wechsel: heutiger Kilometerstand plus 90 000 km.</b> So steht es in deinem Serviceheft (Heft 1.1, Zusatzarbeiten, Foto vom 30.11.): „Alle 90.000 km: Zahnriemen und Zahnriemenspannrolle für Nockenwellenantrieb ersetzen, TDI Pumpe-Düse (außer Sharan)“. Dein AXR ist ein Pumpe-Düse-Motor. Eine Angabe in Jahren steht dort nicht. Ins zweite Feld schreibst du deshalb nichts oder einen Strich.</p></div></div></li><li><label class="sb"><input type="checkbox" id="nzett-5"><b>4.5</b></label><div class="sc"><b>Ölwechsel-Zettel</b> genauso ausfüllen. Ein Aufkleber kommt innen an den Türrahmen der Fahrertür, ein Anhänger in den Beutel zum Zahnriemen-Zettel.<div class="box note" style="margin-top:.6em"><strong class="tag">Text für den Ölwechsel-Zettel</strong><p style="font-family:ui-monospace,Consolas,monospace;line-height:1.6">ÖLWECHSEL<br>Datum: ________ &nbsp; km-Stand: ________<br>Öl Castrol EDGE 5W-30 LL (VW 507 00), 4,3 l<br>Ölfilter MANN HU 726/2 x, Ablassschraube neu<br>Kraftstofffilter, Luftfilter, Innenraumfilter neu<br>Nächster Ölwechsel: bei ________ km oder ________</p><p><b>Nächster Ölwechsel: heutiger Kilometerstand plus 15 000 km, oder in einem Jahr, was zuerst kommt.</b> Auf dieses feste Intervall stellt das Zurückstellen in Teil 2 die Service-Anzeige laut zwei Ratgeberseiten. Im Handbuch ist das nicht belegt <span class="q">?</span></p></div></div></li><li><label class="sb"><input type="checkbox" id="nzett-6"><b>4.6</b></label><div class="sc"><b>Serviceheft:</b> Datum und Kilometerstand für Zahnriemen mit Wasserpumpe, Federbeine und Koppelstangen vorn, Querlenker vorn links und die Inspektion: Öl 5W-30 mit VW 507 00, Ölfilter, Kraftstofffilter, Luftfilter, Innenraumfilter, Bremse hinten: Scheiben und Beläge.</div></li><li><label class="sb"><input type="checkbox" id="nzett-7"><b>4.7</b></label><div class="sc"><b>Fotos</b> von Aufkleber, Zetteln und Serviceheft fürs Handy. Die Werkstatt oder ein Käufer will das später sehen.</div></li></ol>
+    </div>
+    
+  </article>
+
+</section>
+
+<section class="topic" id="t5" aria-labelledby="h-t5">
+  <div class="topic-head">
+    <span class="eyebrow">Teil 5 · nach Teil 4</span>
+    <h2 id="h-t5">Probefahrt und Einbremsen</h2>
+    <p><b>Ohne Zulassung nicht auf die Straße:</b> Die Probefahrt nur mit Kurzzeitkennzeichen oder auf Privatgelände. Ohne Zulassung ist nur die direkte Fahrt zum TÜV erlaubt.</p>
+  </div>
+
+  <article class="step" id="sprobe">
+    <div class="step-head"><span class="num">Schritt 5</span><h3>Probefahrt</h3><label class="done"><input type="checkbox" id="ndprobe">erledigt</label></div>
+    <div class="txt">
+<ol class="sub"><li><label class="sb"><input type="checkbox" id="nprobe-1"><b>5.1</b></label><div class="sc"><b>Vor dem Losfahren:</b> Keile weg, Gang raus. Das Bremspedal 5-mal treten, es steht hoch und fest. Die Handbremse geht an und aus. Bremsflüssigkeit zwischen MIN und MAX. Reifendruck prüfen, die Werte stehen im Tankdeckel.</div></li><li><label class="sb"><input type="checkbox" id="nprobe-2"><b>5.2</b></label><div class="sc"><b>Bremsprobe</b> auf einem leeren Platz: mehrmals im Schritttempo bremsen, dann aus 30 km/h. Das Auto zieht nicht zur Seite, hinten schleift nichts. Die Handbremse hält an einer Steigung. Zieht es oder schleift Metall: nicht weiterfahren, mir schreiben.</div></li><li><label class="sb"><input type="checkbox" id="nprobe-3"><b>5.3</b></label><div class="sc"><b>Einbremsen:</b> die ersten 200 km behutsam, keine Bremsung länger als 3 Sekunden, keine Vollbremsung außer im Notfall. So steht es bei Brembo.</div></li><li><label class="sb"><input type="checkbox" id="nprobe-4"><b>5.4</b></label><div class="sc"><b>Hinhören.</b> Klackert es vorn über Unebenheiten oder beim Lenken im Stand, oder steht das Lenkrad schief: notieren und der Werkstatt sagen.</div></li><li><label class="sb"><input type="checkbox" id="nprobe-5"><b>5.5</b></label><div class="sc"><b>Nach der Fahrt</b> mit der Lampe nachsehen: unter dem Motor kein Öl und kein Kühlmittel, Ablassschraube und Ölfilterdeckel trocken. Die Anschlüsse am Kraftstofffilter trocken. Hinten innen an den Rädern keine Bremsflüssigkeit.</div></li><li><label class="sb"><input type="checkbox" id="nprobe-6"><b>5.6</b></label><div class="sc"><b>Am nächsten Morgen, kalt:</b> Ölstand und Kühlmittel noch einmal wie in Teil 2.<div class="chips"><button type="button" class="chip pic" data-bild="K">Bild K</button></div></div></li></ol>
+    </div>
+    
+  </article>
+
+</section>
+
+<section class="topic" id="t6" aria-labelledby="h-t6">
+  <div class="topic-head">
+    <span class="eyebrow">Teil 6 · zum Schluss</span>
+    <h2 id="h-t6">Werkstatt und Nachziehen</h2>
+    <p>Jetzt ist alles getauscht. Es fehlen nur noch Nachziehen, Werkstatt und Entsorgen.</p>
+  </div>
+
+  <article class="step" id="swerk">
+    <div class="step-head"><span class="num">Schritt 6</span><h3>Werkstatt und Abschluss</h3><label class="done"><input type="checkbox" id="ndwerk">erledigt</label></div>
+    <div class="txt">
+<ol class="sub"><li><label class="sb"><input type="checkbox" id="nwerk-1"><b>6.1</b></label><div class="sc"><b>Nach 50 bis 100 km</b> die Radschrauben vorn und hinten noch einmal mit 120 Nm nachziehen, über Kreuz. Übliche Empfehlung, kein Handbuchwert.<div class="chips"><button type="button" class="chip pic" data-bild="R">Bild R</button></div></div></li><li><label class="sb"><input type="checkbox" id="nwerk-2"><b>6.2</b></label><div class="sc"><b>Werkstatt (Di 22.12.).</b> 1. Achsvermessung: Spur und Sturz prüfen, Spur einstellen, wegen der neuen Federbeine und des neuen Querlenkers. 2. Danach die Scheinwerfer einstellen, der rechte ist neu. 3. Die Handbremse prüfen lassen (Grundeinstellung nach neuen Scheiben, Teil 1). 4. Bremsflüssigkeit wechseln lassen, wenn der letzte Wechsel laut Serviceheft über 2 Jahre her ist oder nichts eingetragen ist. 5. Die oberen Muttern beider Federbeine nachprüfen lassen. 6. Gelenkwelle rechts am Getriebe: die eine Schraube mit dem überdrehten Kopf prüfen und ersetzen lassen. 7. Koppelstange rechts: die neue Schraube mit Mutter unten am Querlenker prüfen lassen. Sag dort, was alles getauscht wurde. Bis zum Termin nur kurze Strecken fahren.</div></li><li><label class="sb"><input type="checkbox" id="nwerk-3"><b>6.3</b></label><div class="sc"><b>Pfand zurückholen:</b> die alte Lichtmaschine an Autodoc zurückschicken, 41,65 €. Wie, steht unter Ersatzteile.</div></li><li><label class="sb"><input type="checkbox" id="nwerk-4"><b>6.4</b></label><div class="sc"><b>Entsorgen.</b> Alte Federbeine ganz lassen, nie zerlegen. Sie, der alte Querlenker und die alten Bremsscheiben gehen zum Schrotthändler oder Wertstoffhof. Kühlmittelreste, Bremsflüssigkeit und getränkte Lappen zur Schadstoffannahme. <b>Damit ist alles fertig.</b></div></li></ol>
+    </div>
+    
+  </article>
+
+</section>
+
+
+<section class="stack" id="nach" aria-labelledby="h-nach">
+  <h2 id="h-nach">Nachschlagen</h2>
+  <nav class="toc" aria-label="Nachschlagen">
+    <a href="#werte">Anzugswerte</a><a href="#teile">Ersatzteile</a><a href="#werkzeug">Werkzeug</a><a href="#beutel">Beutel</a><a href="#videos">Videos</a><a href="#archiv">Bilder</a><a href="#risiko">Risiken</a><a href="#stand">Quellen</a>
+  </nav>
+</section>
+
+<section class="stack" aria-labelledby="h-sicher">
+  <h2 id="h-sicher">Sicherheit und Begriffe</h2>
+  <div class="box warn">
+    <strong class="tag">Achtung</strong>
+    <ul>
+      <li>Für die Bremse steht das Heck auf zwei Unterstellböcken. Nie nur auf dem Wagenheber arbeiten, vor dem Drunterlegen am Auto rütteln. Niemand unter dem Auto, solange der Motor läuft.</li>
+      <li>Federbeine nie zerlegen, auch die alten nicht. Die Federn stehen unter Spannung.</li>
+      <li>Öl, Kühlmittel und Auspuff sind nach einer Fahrt heiß. Den Kühlmitteldeckel nie bei warmem Motor öffnen.</li>
+      <li>Diesel greift Gummi an: Tropfen sofort wegwischen, nicht rauchen, kein offenes Licht.</li>
+      <li>Bremsflüssigkeit greift Lack an: Tropfen sofort mit viel Wasser abwaschen.</li>
+      <li>Altöl nimmt jede Verkaufsstelle von Motoröl kostenlos zurück, in der Menge, die du dort gekauft hast. Den Kassenbon aufheben.</li>
+    </ul>
+  </div>
+  <h3>Begriffe, die oft vorkommen</h3>
+  <dl class="gloss">
+    <dt>Beutel</dt><dd>Bei der Bremse hinten kommen Radschrauben und Klammern jeder Seite in einen eigenen Beutel, B-L und B-R.</dd>
+    <dt>Handfest</dt><dd>So fest, wie es mit einem kurzen Schraubendreher oder einer kleinen Knarre ohne Kraft geht.</dd>
+  </dl>
+  <h3>So liest du die Zeichnungen</h3>
+  <ul class="legend">
+    <li><span class="sw a"></span>Blau: das Teil, um das es gerade geht</li>
+    <li><span class="sw t"></span>Orange: Werkzeug</li>
+    <li><span class="sw o"></span>Grün: richtige Richtung, grüne Kästchen mit Zahl: Reihenfolge</li>
+    <li><span class="sw w"></span>Rot: verboten oder gefährlich</li>
+  </ul>
+  <p class="small">Alle Bilder sind von mir gezeichnete Schemazeichnungen. Sie zeigen Lage, Reihenfolge und Blickrichtung, aber nicht jedes Detail maßstäblich.</p>
+</section>
+
+<section class="stack" id="teile" aria-labelledby="h-teile">
+  <h2 id="h-teile">Ersatzteile</h2>
+  <h3>Schon da, noch einzubauen</h3>
+  <div class="tablewrap">
+    <table class="stack t-teile">
+      <thead><tr><th>Teil</th><th>Preis</th><th>Wofür</th></tr></thead>
+      <tbody>
+        <tr><td>2 Bremsscheiben hinten Brembo 08.7165.11 mit Schrauben</td><td></td><td>1b, 1c</td></tr>
+        <tr><td>Bremsbeläge hinten Brembo P 85 020 mit Sattelschrauben</td><td>15,49 €</td><td>1b, 1c</td></tr>
+        <tr><td>Bremsflüssigkeit Textar DOT 4, 0,5 l</td><td>5,99 €</td><td>1d, nur zum Nachfüllen</td></tr>
+        <tr><td>Bremsenpaste Liqui Moly 3078, 10 g, kupferfrei</td><td>2,29 €</td><td>1b, 1c</td></tr>
+        <tr><td>Bremsenreiniger Hella, 500 ml</td><td>4,29 €</td><td>1b, 1c</td></tr>
+        <tr><td>Luftfilter MANN C 37 153</td><td>12,49 €</td><td>3a</td></tr>
+        <tr><td>Innenraumfilter mit Aktivkohle MANN CUK 2862</td><td>13,99 €</td><td>3b</td></tr>
+        <tr><td>Kraftstofffilter MANN WK 853/3 x</td><td>16,99 €</td><td>3c</td></tr>
+        <tr><td>Rest Motoröl Castrol EDGE 5W-30 LL im Kanister</td><td></td><td>1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Werkzeug dafür: Kolbenrücksteller CCLIFE, 2 Spritzen 60 ml, Brennspiritus.</p>
+  <h3>Zurückschicken</h3>
+  <ul>
+    <li>Freilauf Valeo 588001: schon zurückgeschickt (06.12.).</li>
+    <li><b>Die alte Lichtmaschine, 41,65 € Pfand:</b> in den Karton der neuen, Rechnung dazu, Typschild lesbar lassen. Den alten Freilauf und das abgebrochene Stück mit hinein <span class="q">?</span> Im Autodoc-Konto die Rückgabe beantragen, dann auf eigene Kosten schicken an: AUTODOC Logistics Sp. z o.o. (Lager PL R), (Gebäude 6) Kablowa 1, 70-895 Stettin, Polen. Frist 1 Jahr. Ob die abgebrochene Welle zur Ablehnung führt, steht in den Bedingungen nicht <span class="q">?</span></li>
+  </ul>
+</section>
+
+<section class="stack" id="werkzeug" aria-labelledby="h-werkzeug">
+  <h2 id="h-werkzeug">Werkzeug</h2>
+  <ul class="plain">
+    <li><span class="have">✓</span> Knarrenkasten, Maulschlüssel, Wagenheber, Holzklotz, 2 Unterstellböcke</li>
+    <li><span class="have">✓</span> Drehmomentschlüssel: klein 3 bis 25 Nm, mittel 20 bis 100 Nm, groß 28 bis 210 Nm</li>
+    <li><span class="have">✓</span> Zwölfkant-Nuss 19 mm, Lackstift</li>
+    <li>Teil 1: Nuss 13 mm, flacher Maulschlüssel 15 mm, Kreuzschlitz und Torx T30, Innensechskant 8 und 10 mm, Kolbenrücksteller, Gummihammer, Drahtbürste, Spritze, Spiritus, Wagenheber, 2 Böcke, Keile</li>
+    <li>Teil 2: Trichter, Lappen, Lampe</li>
+    <li>Teil 3: Wasserpumpenzange, Kreuzschlitz-Schraubendreher, Malerkrepp und Stift, 0,5 l sauberer Diesel, Trichter, Staubsauger</li>
+    <li>Teil 4: weißer Lackstift, wasserfester Stift, Druckverschlussbeutel, Kabelbinder</li>
+  </ul>
+</section>
+
+<section class="stack" id="beutel" aria-labelledby="h-beutel">
+  <h2 id="h-beutel">Beutel: was noch drin ist</h2>
+  <p>Nach 9b sollten alle alten Beutel leer sein. Ist doch noch etwas drin: Foto an mich.</p>
+  <div class="tablewrap">
+    <table class="stack">
+      <thead><tr><th>Beutel</th><th>Inhalt</th><th>Kommt rein in</th></tr></thead>
+      <tbody>
+        <tr><td>B-L</td><td>Radschrauben hinten links, die Klammer des Handbremsseils, falls abgebaut die 2 Trägerschrauben</td><td>1b, 1d</td></tr>
+        <tr><td>B-R</td><td>Dasselbe von hinten rechts</td><td>1c, 1d</td></tr>
+        <tr><td>12, 18, 19</td><td>Nur alte Schrauben als Muster</td><td>in den Müll, sobald alles läuft</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">B-L und B-R legst du beim Ausbau in Teil 1 neu an.</p>
+</section>
+
+<section class="stack" id="werte" aria-labelledby="h-werte">
+  <h2 id="h-werte">Anzugswerte</h2>
+  <div class="tablewrap">
+    <table class="stack t-werte">
+      <thead><tr><th>Schraubverbindung</th><th>Wert</th><th>Teil</th><th>Beachten</th></tr></thead>
+      <tbody>
+        <tr><td>Bremssattel hinten, 2 Schrauben (neu)</td><td class="val">35 Nm</td><td>1b, 1c</td><td>am Führungsbolzen gegenhalten</td></tr>
+        <tr><td>Bremsträger hinten, 2 Schrauben</td><td class="val">80 Nm</td><td>1b, 1c</td><td>nur falls abgebaut</td></tr>
+        <tr><td>Bremsscheibe hinten, Sicherungsschraube</td><td class="val">4 Nm</td><td>1b, 1c</td><td></td></tr>
+        <tr><td>Radschrauben</td><td class="val">120 Nm</td><td>1d, 6</td><td>über Kreuz, nach 50 bis 100 km nachziehen</td></tr>
+        <tr><td>Innenraumfilter-Abdeckung</td><td class="val">2,5 Nm</td><td>3b</td><td>nur handfest, Kunststoff</td></tr>
+        <tr><td>Kraftstofffilter, Schraube der Halteschelle</td><td class="val">fest <span class="q">?</span></td><td>3c</td><td>kein Wert im Handbuch, Filter darf sich nicht drehen</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Welcher Schlüssel: bis 25 Nm der kleine, bis 100 Nm der mittlere, 120 Nm der große. Werte mit rotem Fragezeichen konnte ich nicht eindeutig aus dem Handbuch belegen.</p>
+</section>
+
+<section class="stack" id="videos" aria-labelledby="h-videos">
+  <h2 id="h-videos">Videos</h2>
+  <div class="vid"><strong class="tag">Die Ausschnitte stehen direkt bei den Unterschritten</strong>
+    <p>Ein Tipp auf &#9654; spielt den Abschnitt direkt hier ab, ohne zu YouTube zu wechseln, am Handy bildschirmfüllend. Er startet an der richtigen Stelle und hält am Ende des Abschnitts an. Startet er nicht von selbst, einmal ins Video tippen. „Zurück zur Anleitung“ oder die Zurück-Taste des Handys bringt dich wieder genau an deine Stelle. Wo sich ein Video und diese Anleitung widersprechen, gilt die Anleitung. Sie folgt dem VW-Handbuch.</p>
+    <ul>
+      <li><b>Video B · Autogedöns · Deutsch · 11 Minuten:</b> <a href="https://www.youtube.com/watch?v=O-NP1HgAJaQ" target="_blank" rel="noopener">VW Golf 4 Bremse hinten erneuern</a>. Für Teil 1, vorher ganz ansehen.</li>
+      <li><b>Video X · UseTool DE · Deutsch · 4 Minuten:</b> <a href="https://www.youtube.com/watch?v=HOOZX4IJapc" target="_blank" rel="noopener">Golf 4 1.9 TDI Flüssigkeitsstände prüfen</a>. Für Teil 2 und 1a. Bremsflüssigkeit nicht wie im Video bis Max auffüllen.</li>
+      <li><b>Video N · Mister Yourself · Deutsch · 9 Minuten:</b> <a href="https://www.youtube.com/watch?v=UhRk6-wjC-k" target="_blank" rel="noopener">Golf 4 1.9 TDI Ölwechsel, Ölfilter zuerst</a>. Für Teil 2, den Ölstand.</li>
+      <li><b>Video V · DPP-Performance · Deutsch · 2 Minuten:</b> <a href="https://www.youtube.com/watch?v=17t3nR5y1sU" target="_blank" rel="noopener">Service zurückstellen Golf 4</a>. Für Teil 2.</li>
+      <li><b>Video Y · Autogedöns · Deutsch · 7 Minuten:</b> <a href="https://www.youtube.com/watch?v=PmQuqE4JJjw" target="_blank" rel="noopener">VW Golf 4 aufbocken</a>. Für 1a. Gezeigt an einem Benziner, die Aufnahmepunkte am Schweller sind gleich.</li>
+      <li><b>Video G · WheelsAndMotors · Englisch · 22 Minuten:</b> <a href="https://www.youtube.com/watch?v=kdx1BpiKb9I" target="_blank" rel="noopener">Rear brake pads and discs VW Golf Mk4</a>. Für 1b.</li>
+      <li><b>Video H · Autodoc · ohne Sprache · 7 Minuten:</b> <a href="https://www.youtube.com/watch?v=gN8A_TTqDa8" target="_blank" rel="noopener">Golf 4 Bremsscheiben hinten wechseln</a>. Für 1c.</li>
+      <li><b>Video I · Autodoc · ohne Sprache · 9 Minuten:</b> <a href="https://www.youtube.com/watch?v=4nOl9yMHEMQ" target="_blank" rel="noopener">Golf 4 Federbein vorn wechseln</a>. Für 1d, nur die Radschrauben.</li>
+      <li><b>Video R · UseTool DE · Deutsch · 3 Minuten:</b> <a href="https://www.youtube.com/watch?v=WicE4D4Pbtk" target="_blank" rel="noopener">Golf 4 1.9 TDI Luftfilter wechseln</a>. Für 3a.</li>
+      <li><b>Video U · UseTool DE · Deutsch · 3 Minuten:</b> <a href="https://www.youtube.com/watch?v=pmXUFC-gShs" target="_blank" rel="noopener">Golf 4 Innenraumfilter wechseln</a>. Für 3b.</li>
+      <li><b>Video P · UseTool DE · Deutsch · 4 Minuten:</b> <a href="https://www.youtube.com/watch?v=7Z8B_cJeyA4" target="_blank" rel="noopener">Golf 4 1.9 TDI Kraftstofffilter wechseln</a>. Für 3c. Im automatischen Text steht „Benzin“, gemeint ist Diesel.</li>
+      <li><b>Video Q · PORTH&amp;BEHRENDS · Deutsch · 6 Minuten:</b> <a href="https://www.youtube.com/watch?v=lpsNnopt8jU" target="_blank" rel="noopener">Kraftstofffilterwechsel Golf 4 1.9 TDI</a>. Für 3c.</li>
+    </ul>
+    <p class="small">Englische Videos: im Video auf das Zahnrad tippen, dann Untertitel, dann Automatisch übersetzen und Deutsch wählen.</p>
+  </div>
+</section>
+
+<section class="stack" id="archiv" aria-labelledby="h-archiv">
+  <h2 id="h-archiv">Bilder aus den erledigten Schritten</h2>
+  <p>Auf diese Bilder zeigen noch einzelne Unterschritte. Du musst hier nichts lesen: Tipp im Unterschritt auf den Knopf „Bild …“, dann öffnet es sich groß.</p>
+  <div class="figs">
+<div class="ov" data-sym="top" data-on="batt" data-cap="&lt;b&gt;Bild 2.&lt;/b&gt; Motorraum von oben. Blau: die Batterie."></div>
+<figure id="fig11">
+        <svg class="fig" viewBox="0 0 400 262" role="img" aria-label="Schwingungsdämpfer mit vier Schrauben um die Zentralschraube">
+          <circle class="p hl" cx="200" cy="128" r="92"/><circle class="o" cx="200" cy="128" r="78"/><circle class="o" cx="200" cy="128" r="70"/>
+          <circle class="p" cx="200" cy="128" r="42"/>
+          <circle class="num-b" cx="227" cy="128" r="8"/><circle class="num-b" cx="200" cy="155" r="8"/><circle class="num-b" cx="173" cy="128" r="8"/><circle class="num-b" cx="204" cy="101" r="8"/>
+          <circle style="fill:var(--warn-soft);stroke:var(--warn);stroke-width:3" cx="200" cy="128" r="12"/>
+          <path class="lead" d="M233 123L290 58"/><text class="t-acc" x="292" y="40">4 Schrauben</text><text class="t-mut" x="292" y="56">10 Nm + 90°</text>
+          <path class="lead" d="M194 139L124 240"/><text class="t-warn" x="14" y="254">Zentralschraube nicht lösen</text>
+          <text x="14" y="24">Schwingungsdämpfer</text>
+        </svg>
+        <figcaption><b>Bild 14b.</b> Schwingungsdämpfer von vorn. Die vier Löcher sind versetzt, er passt nur in einer Stellung.</figcaption>
+      </figure>
+<div class="rep" data-src="fig11" data-cap="&lt;b&gt;Bild 24b.&lt;/b&gt; Schwingungsdämpfer: 4 Schrauben, 10 Nm + 90°."></div>
+<div class="ov" data-sym="top" data-on="cover" data-cap="&lt;b&gt;Bild 3.&lt;/b&gt; Motorraum von oben. Blau: die Motorabdeckung."></div>
+<figure>
+        <svg class="fig" viewBox="0 0 400 240" role="img" aria-label="Auto von der Seite: Keile am Hinterrad, Unterstellbock unter dem Schweller hinter dem Vorderrad, Vorderrad abgenommen">
+          <path class="o" d="M6 196H394"/>
+          <path class="p" d="M22 160L32 116L112 104L152 62H268L318 104L370 116L380 160z"/>
+          <circle class="p" cx="96" cy="164" r="32"/><circle class="o" cx="96" cy="164" r="12"/>
+          <circle class="dash" cx="306" cy="160" r="32"/><circle class="p" cx="306" cy="160" r="15"/>
+          <path class="toolf" d="M50 196H66V182zM142 196H126V182z"/>
+          <path class="tool" d="M246 162L232 196H260z"/><rect class="toolf" x="238" y="156" width="16" height="7" rx="2"/>
+          <text class="t-tool" x="14" y="222">Keile am Hinterrad</text>
+          <path class="lead" d="M246 198L236 214"/><text class="t-tool" x="170" y="230">Unterstellbock am Schweller</text>
+          <path class="lead" d="M320 138L336 44"/><text class="t-acc" x="258" y="36">Rad vorn rechts ab</text>
+          <text class="t-mut" x="14" y="24">Blick auf die Beifahrerseite</text>
+          <text class="t-mut" x="386" y="180" text-anchor="end">vorn →</text>
+        </svg>
+        <figcaption><b>Bild 8.</b> Der Unterstellbock steht unter dem verstärkten Aufnahmepunkt im Schweller, kurz hinter dem Vorderrad. Auf der Fahrerseite genauso.</figcaption>
+      </figure>
+  </div>
+</section>
+
+<section class="stack" id="risiko" aria-labelledby="h-risiko">
+  <h2 id="h-risiko">Risiken</h2>
+  <p>Meine Einschätzung, keine Statistik.</p>
+  <ul>
+    <li><b>Auto rutscht vom Bock.</b> Das größte Risiko für dich. Zwei Böcke unter den Aufnahmepunkten, Keile vorn, vor dem Drunterlegen rütteln.</li>
+    <li><b>Bremse hinten.</b> Kolben drehen, nicht drücken. Bremsflüssigkeit greift Lack an. Sattel nie am Schlauch hängen lassen. Vor dem ersten Rollen das Pedal fest treten.</li>
+    <li><b>Kraftstofffilter.</b> Schläuche nummerieren, vorfüllen, kurze Startversuche. Diesel von Gummi fernhalten.</li>
+    <li><b>Probefahrt.</b> Ohne Zulassung nur mit Kurzzeitkennzeichen oder auf Privatgelände.</li>
+    <li><b>Nach Querlenker und Federbeinen</b> immer Achsvermessung, danach Scheinwerfer einstellen (Teil 6).</li>
+  </ul>
+  <h3>Wo meine Anleitung Grenzen hat</h3>
+  <ul>
+    <li>Abläufe und Anzugswerte stammen aus Abschriften des VW-Handbuchs, aus Teiledaten und aus Videos. Werte mit rotem Fragezeichen konnte ich nicht eindeutig belegen. Die Zeichnungen sind Schemas, ich habe dein Auto nie gesehen.</li>
+    <li>Nicht belegt sind: ob „OIL“ und „INSP“ getrennt zurückgestellt werden, das Ölwechsel-Intervall nach dem Zurückstellen (Teil 4), der Ablauf beim Luftfilter (nur aus Video R) und der Anzugswert der Kraftstofffilter-Schelle.</li>
+    <li>Passt etwas nicht zur Anleitung: aufhören und mir ein Foto schicken.</li>
+  </ul>
+</section>
+
+<section class="stack" id="stand" aria-labelledby="h-stand">
+  <h2 id="h-stand">Stand der Angaben</h2>
+  <div class="box warn">
+    <strong class="tag">Bitte lesen</strong>
+    <p>Ablauf, Werkzeugnummern und Anzugswerte stammen aus einer englischen Abschrift des VW-Werkstatthandbuchs für den Golf 4 mit Pumpe-Düse-Motor, das die Kennbuchstaben ATD und AXR ausdrücklich nennt. Ergänzt habe ich Unterlagen von ContiTech und einen Fachartikel der Dieselschrauber-Community. Das Original bei VW konnte ich nicht einsehen.</p>
+    <p>Nicht aus dem Handbuch belegt sind: die Zuordnung deiner Motornummer zur Spannrolle mit Zeiger (Grenze 010 000 laut Teilekatalogen und Forum), die Schlüsselweiten (sie stammen aus dem Video von KfzBros und gelten dort für denselben Motor), die Zuordnung der 20 Nm an der Umlenkrolle und die genaue Lage der Behälter im Motorraum. Gleiche Anzugswerte vor dem Festziehen zusätzlich mit dem Beipackzettel deines Zahnriemensatzes ab.</p>
+    <p>Diese Anleitung ersetzt keine Werkstatt. Wenn sich beim Durchdrehen von Hand etwas hart anfühlt oder ein Werkzeug nicht passt: nicht starten, sondern erst die Ursache finden.</p>
+  </div>
+  <ul class="plain small">
+    <li>Querlenker und Gelenkwelle (Teil 2 und 5): Handbuch-Abschrift <a href="https://workshop-manuals.com/volkswagen/golf-mk4/running_gear_axles_steering_front_and_four-wheel_drive/front_suspension_drive_shafts/repairing_front_suspension/i_assembly_overview_subframe_anti-roll_bar_and_suspension_link/">Übersicht Hilfsrahmen, Stabilisator, Querlenker</a> (vorn M12×1,5×82 und hinten M12×1,5×70 mit Mutter: 70 Nm + 90°, neu; Traggelenk an Querlenker 20 Nm + 90°, neu; Koppelstange 15 Nm + 90°; Gewinde im Hilfsrahmen nicht reparieren), <a href="https://workshop-manuals.com/volkswagen/golf-mk4/running_gear_axles_steering_front_and_four-wheel_drive/front_suspension_drive_shafts/repairing_front_suspension/removing_and_installing_suspension_link/removing/">Querlenker ausbauen</a>, <a href="https://workshop-manuals.com/volkswagen/golf-mk4/running_gear_axles_steering_front_and_four-wheel_drive/front_suspension_drive_shafts/repairing_front_suspension/removing_and_installing_suspension_link/installing/">einbauen</a>, <a href="https://workshop-manuals.com/volkswagen/golf-mk4/running_gear_axles_steering_front_and_four-wheel_drive/front_suspension_drive_shafts/servicing_front_drive_shafts/removing_and_installing_drive_shafts/removing/">Gelenkwelle ausbauen</a> (nie herunterhängen lassen) und <a href="https://workshop-manuals.com/volkswagen/golf-mk4/running_gear_axles_steering_front_and_four-wheel_drive/front_suspension_drive_shafts/servicing_front_drive_shafts/removing_and_installing_drive_shafts/installing/">einbauen</a> (über Kreuz 10 Nm, dann M8 40 Nm, M10 70 Nm). <a href="https://club.autodoc.de/manuals/anleitung-vw-golf-iv-variant-1j5-vorderer-unterer-lenker-wechseln-24298">Autodoc: Querlenker vorn wechseln, Golf IV Variant</a> (Nuss 18 mm vorn und hinten, Ringschlüssel 18 mm zum Gegenhalten, 13 mm am Traggelenk). Videos <a href="https://www.youtube.com/watch?v=WmX9u6JYPzo">L, KFZTEILE24</a> und <a href="https://www.youtube.com/watch?v=YFCF0tIgXPo">W</a>.</li>
+    <li>Lichtmaschine (erledigt): Handbuch-Abschrift <a href="https://workshop-manuals.com/volkswagen/golf-mk4/vehicle_electrics/electrical_system/starter-current_supply-cc/alternator/alternator_4-cyl._unit-injector_diesel_engine/belt_routing_vehicles_with_power_steering_vane_pump_and_air_conditioner_compressor/">Riemenverlauf mit Klima</a>, <a href="https://workshop-manuals.com/volkswagen/golf-mk4/vehicle_electrics/electrical_system/starter-current_supply-cc/disconnecting_and_reconnecting_batteries/disconnecting_battery/">Batterie abklemmen</a>. <a href="https://www.autodoc.de/services/austauschartikel">Autodoc: Austauschartikel und Pfand</a> (Ablauf, Adresse, Frist 1 Jahr, Prüfung 6 bis 8 Wochen, Kriterien für Generatoren), abgerufen am 04.12. Autodoc-Teiledaten zu RIDEX REMAN 4G0006R (12 V, 120 A, M8 B+, L-DFM, PL61, Scheibe 56 mm mit Freilauf, Austauschartikel, 41,65 € Pfand), abgerufen am 04.12. Dein Typschild (Foto vom 04.12.): Bosch 0 124 515 010, VW 028 903 028 E, 120 A.</li>
+    <li>Inspektion: Handbuch-Abschrift <a href="https://workshop-manuals.com/volkswagen/golf-mk4/power_unit/4-cylinder_diesel_engine_with_unit_injector/engine_lubrication/removing_and_installing_parts_of_lubrication_system/removing_and_installing_parts_of_lubrication_system/part_i/">Ölwanne</a> (Ablassschraube 30 Nm, Dichtring neu), <a href="https://workshop-manuals.com/volkswagen/golf-mk4/power_unit/4-cylinder_diesel_engine_with_unit_injector/engine_lubrication/removing_and_installing_parts_of_lubrication_system/removing_and_installing_parts_of_lubrication_system/part_ii/">Ölfilterhalter</a> (Deckel 25 Nm, Werkzeug 3417, O-Ring neu), <a href="https://workshop-manuals.com/volkswagen/golf-mk4/power_unit/4-cylinder_diesel_engine_with_unit_injector/engine_lubrication/removing_and_installing_parts_of_lubrication_system/engine_oil/oil_capacities/">Ölmenge</a> (4,3 l mit Filter), <a href="https://workshop-manuals.com/volkswagen/golf-mk4/power_unit/4-cylinder_diesel_engine_with_unit_injector/engine_lubrication/removing_and_installing_parts_of_lubrication_system/checking_engine_oil_level/">Ölstand prüfen</a>, <a href="https://workshop-manuals.com/volkswagen/golf-mk4/power_unit/4-cylinder_diesel_engine_with_unit_injector/fuel_supply_gas_operation/removing_and_installing_parts_of_fuel_supply_system/assembly_overview_fuel_filter/">Kraftstofffilter</a>, <a href="https://workshop-manuals.com/volkswagen/golf-mk4/heating_ventilation_air_conditioning/heating_air_conditioning/heating/heating/repairing_heating_system/removing_and_installing_dust_and_pollen_filter/">Innenraumfilter</a>. Die Ölnorm VW 505 01 und das Zurückstellen der Service-Anzeige stehen im US-Handbuch für den Golf 4 mit dem PD-Motor BEW, dem Schwestermotor des AXR: <a href="https://workshop-manuals.com/volkswagen/golf/l4-1.9l_dsl_turbo_(bew)/maintenance/fluids/engine_oil/component_information/specifications/capacity_specifications/page_1485/">Ölnorm</a>, <a href="https://workshop-manuals.com/volkswagen/golf/l4-1.9l_dsl_turbo_(bew)/maintenance/service_reminder_indicators/maintenance_required_lamp/indicator/component_information/service_and_repair/">Service-Anzeige</a>. <a href="https://www.techtips.ie/Hella-Ireland/vw-golf-4---pollencabin-filter.pdf">Hella: Innenraumfilter Golf 4</a> (Lage, Warnung zur Scheibe). <a href="https://www.ross-tech.com/vag-com/cars/vw_sri.html">Ross-Tech: Service-Intervalle Golf IV</a>. Ölfilterglocke: <a href="https://www.alternate.de/Hazet/Ölfilterschlüssel-2169-3-8-Zoll-und-Sechskant-27mm-Steckschlüssel/html/product/1265504">Hazet 2169 bei Alternate</a> (74,4 mm, 14 Kanten, 3/8 Zoll, Sechskant 27 mm), <a href="https://hazet.de/en/products/product/ean-4000896013340">Hazet 2169 beim Hersteller</a>, <a href="https://www.meingolf.de/thread/59031-hilfe-%C3%B6lwechsel-tdi/">meinGOLF-Forum, Ölwechsel am AXR</a> („eher ne Glocke als ne Nuss“), <a href="https://www.ecstuning.com/b-genuine-volkswagen-audi-parts/oil-filter-cap/038115433/">ECS Tuning: Foto des Original-Deckels 038 115 433</a>. <a href="https://workshop-manuals.com/volkswagen/golf-mk4/vehicle_electrics/electrical_system/starter-current_supply-cc/alternator/alternator_4-cyl._unit-injector_diesel_engine/assembly_overview/">VW-Handbuch Golf 4: Lichtmaschine beim Pumpe-Düse-Diesel, Übersicht</a> (zwei Schrauben M8×85 und M8×45). <a href="https://workshop-manuals.com/volkswagen/golf-mk4/vehicle_electrics/electrical_system/starter-current_supply-cc/torque_settings_alternator/general_torque_settings_for_all_vehicles/">VW-Handbuch Golf 4: Anzugswerte Lichtmaschine</a> (Lichtmaschine an Halter M8×85: 25 Nm, Pluskabel M8: 15 Nm, D+ M5: 3 Nm, Freilauf: 80 Nm). <a href="https://workshop-manuals.com/audi/a4_mk3/vehicle_electrics/electrical_system/starter-current_supply-cc/alternator/removing_and_installing_alternator_vehicles_with_2.0_ltr._tdi_engine/">VW-Handbuch Audi A4 2.0 TDI: Lichtmaschine aus- und einbauen</a> (Schraubenköpfe abklopfen, Schrauben bis auf 2 Umdrehungen eindrehen, Hülsen vor dem Einbau zurücktreiben). <a href="https://a2-freun.de/forum/forums/topic/28217-lichtmaschine-ausbauen-tauschen-beim-aua">a2-freun.de: Lichtmaschine ausbauen</a> (Hülsen klemmen, herausziehen oder mit dem Schraubstock zurückdrücken). <a href="https://www.meingolf.de/thread/163466-lichtmaschine-ausbauen/">meinGOLF: Lichtmaschine ausbauen</a> (Golf 1.9 TDI, Motor nicht genannt: nach oben heraus, Ladeluftrohr gelöst, Hebel von oben). <a href="https://workshop-manuals.com/volkswagen/golf-mk4/vehicle_electrics/electrical_system/windscreen_wipe/wash_system/windscreen_washer_system/removing_and_installing_reservoir_for_windscreen_and_headlight_washer_system/">VW-Handbuch Golf 4: Behälter für Scheiben- und Scheinwerferreinigung aus- und einbauen</a> (zwei Kunststoffmuttern, Bilder N92-0122 und N92-0123). Dein Serviceheft, Heft 1.1, Zusatzarbeiten (deine Fotos vom 30.11.): Zahnriemen alle 90 000 km bei TDI Pumpe-Düse, Bremsflüssigkeit alle 2 Jahre, Kraftstofffilter alle 60 000 km. <a href="https://www.mann-filter.com/de-de/katalog/suchergebnisse/product.html/hu726/2x_mann-filter.html">MANN-Katalog</a>: Filter für ATD und AXR.</li>
+    <li>Videos für die Inspektion: <a href="https://www.youtube.com/watch?v=uGXijGCeaT8">M</a> und <a href="https://www.youtube.com/watch?v=UhRk6-wjC-k">N</a> (Öl), <a href="https://www.youtube.com/watch?v=7Z8B_cJeyA4">P</a> und <a href="https://www.youtube.com/watch?v=lpsNnopt8jU">Q</a> (Kraftstofffilter), <a href="https://www.youtube.com/watch?v=WicE4D4Pbtk">R</a> (Luftfilter), <a href="https://www.youtube.com/watch?v=pmXUFC-gShs">U</a> (Innenraumfilter), <a href="https://www.youtube.com/watch?v=17t3nR5y1sU">V</a> (Service-Anzeige), <a href="https://www.youtube.com/watch?v=HOOZX4IJapc">X</a> (Flüssigkeitsstände). Dazu <a href="https://www.youtube.com/watch?v=4nOl9yMHEMQ">I</a> (Autodoc, Federbein) und <a href="https://www.youtube.com/watch?v=PmQuqE4JJjw">Y</a> (Autogedöns, Aufbocken).</li>
+    <li><a href="https://workshop-manuals.com/volkswagen/golf-mk4/power_unit/4-cylinder_diesel_engine_with_unit_injector/engine_cylinder_head_valve_gear/assembly_overview_cylinder_head/removing_installing_and_tensioning_toothed_belt/vehicles_with_friction_damper_tensioning_system/">Handbuch-Abschrift: Zahnriemen, Spannrolle mit Zeiger</a></li>
+    <li><a href="https://workshop-manuals.com/volkswagen/golf-mk4/power_unit/4-cylinder_diesel_engine_with_unit_injector/engine_assycylinder_blockcrankcase/removing_and_installing_engine/specified_torques_for_assembly_mountings/">Handbuch-Abschrift: Anzugswerte Motorlager</a></li>
+    <li><a href="https://community.dieselschrauber.org/viewtopic.php?t=10515">Dieselschrauber: Zahnriemenwechsel beim 1,9l PD TDI</a></li>
+    <li><a href="https://www.youtube.com/watch?v=xPlGTrKJRoY">Video KfzBros: 1.9 TDI AXR / ATD Zahnriemenwechsel + Wasserpumpe</a>. Quelle für die Schlüsselweiten SW 13, 15 und 16 und das Vielzahn-Bit M10. Gezeigt an einem Skoda Fabia mit gleichem Motor.</li>
+    <li><a href="https://www.youtube.com/watch?v=j1bR8zdSTk0">Video HOW TO DO: VW Golf MK4 1.9 TDI AXR Timing Belt Kit</a></li>
+    <li><a href="https://workshop-manuals.com/volkswagen/golf-mk4/vehicle_electrics/electrical_system/lights_lamps_switches_outside/headlights_golf/removing_and_installing_headlight/">Handbuch-Abschrift: Scheinwerfer aus- und einbauen</a>, <a href="https://workshop-manuals.com/volkswagen/golf-mk4/vehicle_electrics/electrical_system/lights_lamps_switches_outside/headlights_golf/assembly_overview_headlight/">Birnen</a>, <a href="https://workshop-manuals.com/volkswagen/golf-mk4/vehicle_electrics/electrical_system/lights_lamps_switches_outside/headlights_golf/removing_and_installing__left_headlight_range_control_motor_v48__and__right_headlight_range_control_motor_v49/">Stellmotor</a></li>
+    <li><a href="https://workshop-manuals.com/volkswagen/golf-mk4/body/general_body_repairs_exterior/bumper/front_bumper/removing_and_installing_bumper_cover/">Handbuch-Abschrift: Stoßfänger vorn</a> und <a href="https://workshop-manuals.com/volkswagen/golf-mk4/body/general_body_repairs_exterior/bumper/front_bumper/assembly_overview_bumper_cover/">Übersicht mit Anzugswerten</a>. Die Lage der 7 Schrauben ist dort nur im Bild zu sehen, ich habe sie aus Video C ergänzt.</li>
+    <li><a href="https://www.youtube.com/watch?v=M78MONZwEQY">Video C</a> und <a href="https://www.youtube.com/watch?v=sfF9VK1vjU4">Video D</a>, Autogedöns: Stoßfänger und Scheinwerfer am Golf 4</li>
+    <li><a href="https://www.techtips.ie/Contitech/tensioner-fitting-on-vw-audi-ford-skoda-seat-19-tdi-pd-engines.pdf">ContiTech: Spannrolle aus CT1028K3 und Absteckstift T10115</a></li>
+    <li><a href="https://workshop-manuals.com/volkswagen/golf-mk4/running_gear_axles_steering_front_and_four-wheel_drive/front_suspension_drive_shafts/repairing_front_suspension/removing_and_installing_suspension_strut/removing/">Handbuch-Abschrift: Federbein ausbauen</a>, <a href="https://workshop-manuals.com/volkswagen/golf-mk4/running_gear_axles_steering_front_and_four-wheel_drive/front_suspension_drive_shafts/repairing_front_suspension/removing_and_installing_suspension_strut/installing/">einbauen</a>. Quelle für 60 Nm, 60 Nm + 90° und 15 Nm + 90°.</li><li><a href="https://workshop-manuals.com/volkswagen/golf-mk4/running_gear_axles_steering_front_and_four-wheel_drive/front_suspension_drive_shafts/servicing_front_drive_shafts/removing_and_installing_drive_shafts/installing/">Handbuch-Abschrift: Gelenkwelle einbauen</a>. Quelle für die Gelenkwelle am Getriebeflansch: über Kreuz 10 Nm, dann M8 40 Nm, M10 70 Nm. Dass die Welle nie herunterhängen darf, steht beim Ausbau.</li>
+    <li><a href="https://workshop-manuals.com/volkswagen/golf-mk4/brake_systems/brake_brake_mechanics/repairing_rear_disc_brakes_front-wheel_drive/">Handbuch-Abschrift: Scheibenbremse hinten</a>. Quelle für 35 Nm, 80 Nm, 4 Nm, das Zurückdrehen des Kolbens und die Handbremse.</li>
+    <li><a href="https://club.autodoc.de/manuals/anleitung-vw-golf-4-bremsbelaege-hinten-wechseln-10460">Autodoc: Bremsbeläge hinten</a> und <a href="https://club.autodoc.co.uk/manuals/how-to-change-rear-brake-discs-on-vw-golf-4-replacement-guide-10459">Bremsscheiben hinten</a>, Quelle für die Schlüsselweiten 13 und 15 mm. <a href="https://www.bremboparts.com/europe/de/catalogue/pad/P_85_020">Brembo-Katalog P 85 020</a>: Sattelschrauben liegen bei.</li>
+    <li><a href="https://www.youtube.com/watch?v=ACnY2JttCpY">Video E, Ovens Garage</a> und <a href="https://www.youtube.com/watch?v=nmSg1N9kWzg">Video F, Frank macht's</a>: Federbein Golf 4. <a href="https://www.youtube.com/watch?v=kdx1BpiKb9I">Video G, WheelsAndMotors</a> und <a href="https://www.youtube.com/watch?v=gN8A_TTqDa8">Video H, Autodoc</a>: Bremse hinten Golf 4.</li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  function num(g){return parseInt(g.getAttribute("data-n"),10)||0}
+  var blocks=document.querySelectorAll(".ov");
+  for(var i=0;i<blocks.length;i++){(function(el){
+    var tpl=document.getElementById("tpl-"+el.getAttribute("data-sym"));
+    if(!tpl||!tpl.content)return;
+    var src=tpl.content.querySelector("svg"); if(!src)return;
+    var svg=src.cloneNode(true);
+    var on=(el.getAttribute("data-on")||"").split(",");
+    var parts=Array.prototype.slice.call(svg.querySelectorAll("[data-k]"));
+    var ol=document.createElement("ol"); ol.className="key";
+    var off=(el.getAttribute("data-off")||"").split(",");
+    parts.forEach(function(g){
+      var k=g.getAttribute("data-k");
+      if(on.indexOf(k)>=0) g.setAttribute("class","on");
+      else if(off.indexOf(k)>=0) g.setAttribute("class","off");
+    });
+    parts.slice().sort(function(a,b){return num(a)-num(b)}).forEach(function(g){
+      var hit=g.getAttribute("class")==="on";
+      var gone=g.getAttribute("class")==="off";
+      var xy=(g.getAttribute("data-b")||"0,0").split(",");
+      var wrap=document.createElementNS(NS,"g"); if(hit)wrap.setAttribute("class","on"); if(gone)wrap.setAttribute("class","off");
+      var bd=document.createElementNS(NS,"g"); bd.setAttribute("class","bd");
+      var c=document.createElementNS(NS,"circle"); c.setAttribute("cx",xy[0]); c.setAttribute("cy",xy[1]); c.setAttribute("r","10");
+      var t=document.createElementNS(NS,"text"); t.setAttribute("x",xy[0]); t.setAttribute("y",String(parseFloat(xy[1])+4.3)); t.setAttribute("text-anchor","middle"); t.textContent=g.getAttribute("data-n");
+      bd.appendChild(c); bd.appendChild(t); wrap.appendChild(bd); svg.appendChild(wrap);
+      var li=document.createElement("li"); if(hit)li.className="on"; if(gone)li.className="off";
+      var b=document.createElement("span"); b.className="b"; b.textContent=g.getAttribute("data-n");
+      var s=document.createElement("span"); s.textContent=g.getAttribute("data-l")+(gone?" (schon ausgebaut)":"");
+      li.appendChild(b); li.appendChild(s); ol.appendChild(li);
+    });
+    var seq=(el.getAttribute("data-seq")||"").split(",");
+    var seqCount=0;
+    seq.forEach(function(k){
+      if(!k)return;
+      var g=svg.querySelector('[data-k="'+k+'"]'); if(!g)return;
+      seqCount++;
+      var xy=(g.getAttribute("data-b")||"0,0").split(",");
+      var x=parseFloat(xy[0]), y=parseFloat(xy[1]);
+      var sq=document.createElementNS(NS,"g"); sq.setAttribute("class","sq");
+      var r=document.createElementNS(NS,"rect"); r.setAttribute("x",String(x+11)); r.setAttribute("y",String(y-10)); r.setAttribute("width","20"); r.setAttribute("height","20"); r.setAttribute("rx","4");
+      var t=document.createElementNS(NS,"text"); t.setAttribute("x",String(x+21)); t.setAttribute("y",String(y+4.5)); t.setAttribute("text-anchor","middle"); t.textContent=String(seqCount);
+      sq.appendChild(r); sq.appendChild(t); svg.appendChild(sq);
+    });
+    var fig=document.createElement("figure");
+    var cap=document.createElement("figcaption"); cap.innerHTML=el.getAttribute("data-cap")||"";
+    svg.setAttribute("aria-label",cap.textContent);
+    fig.appendChild(svg);
+    if(seqCount){
+      var sn=document.createElement("div"); sn.className="seqnote";
+      sn.appendChild(document.createElement("i"));
+      var st=document.createElement("span"); st.textContent=el.getAttribute("data-seqnote")||"Grüne Kästchen: Reihenfolge der Arbeit";
+      sn.appendChild(st); fig.appendChild(sn);
+    }
+    fig.appendChild(ol); fig.appendChild(cap);
+    el.appendChild(fig);
+  })(blocks[i]);}
+
+  var reps=document.querySelectorAll(".rep");
+  for(var r2=0;r2<reps.length;r2++){(function(el){
+    var srcFig=document.getElementById(el.getAttribute("data-src")); if(!srcFig)return;
+    var s=srcFig.querySelector("svg"); if(!s)return;
+    var fig=document.createElement("figure");
+    var cap=document.createElement("figcaption"); cap.innerHTML=el.getAttribute("data-cap")||"";
+    fig.appendChild(s.cloneNode(true)); fig.appendChild(cap); el.appendChild(fig);
+  })(reps[r2]);}
+
+  var KEY="zr-golf4-v3";
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){saved={}}
+  var boxes=document.querySelectorAll("input[type=checkbox][id]");
+  for(var j=0;j<boxes.length;j++){(function(b){
+    if(saved[b.id])b.checked=true;
+    b.addEventListener("change",function(){
+      saved[b.id]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+    });
+  })(boxes[j]);}
+})();
+</script><script>
+(function(){
+  var KEY="zr-golf4-v3", LAST="zr-golf4-last";
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return {}}}
+  function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+
+  // ---- Einklappen ----
+  var steps=[].slice.call(document.querySelectorAll("article.step"));
+  steps.forEach(function(a){
+    var d=a.querySelector(".step-head label.done input"); if(!d)return;
+    var head=a.querySelector(".step-head");
+    var k=document.createElement("button"); k.type="button"; k.className="klapp";
+    head.appendChild(k);
+    function upd(){a.classList.toggle("zu",d.checked); if(!d.checked)a.classList.remove("auf");
+      k.hidden=!d.checked; k.textContent=a.classList.contains("auf")?"▴ zuklappen":"▾ zeigen";}
+    k.addEventListener("click",function(){a.classList.toggle("auf");upd();});
+    d.addEventListener("change",function(){upd(); if(d.checked){var r=a.getBoundingClientRect(); if(r.top<0)a.scrollIntoView({block:"start"}); setTimeout(next,50);}});
+    upd();
+  });
+
+  // ---- Weitermachen ----
+  var subs=[].slice.call(document.querySelectorAll("ol.sub label.sb input"));
+  var btn=document.createElement("button"); btn.id="weiter"; btn.type="button"; document.body.appendChild(btn);
+  function stepOf(el){return el.closest("article.step")}
+  function isDone(el){var a=stepOf(el), d=a&&a.querySelector(".step-head label.done input"); return d&&d.checked}
+  function target(){
+    var last=null; try{last=localStorage.getItem(LAST)}catch(e){}
+    var start=0;
+    if(last){for(var i=0;i<subs.length;i++){if(subs[i].id===last){start=i;break}}}
+    for(var j=start;j<subs.length;j++){if(!subs[j].checked&&!isDone(subs[j]))return subs[j]}
+    for(var m=0;m<subs.length;m++){if(!subs[m].checked&&!isDone(subs[m]))return subs[m]}
+    return null;
+  }
+  var cur=null;
+  function next(){
+    if(cur)cur.closest("li").classList.remove("hier");
+    cur=target();
+    if(!cur){btn.hidden=true;return}
+    cur.closest("li").classList.add("hier");
+    btn.hidden=false; btn.textContent="↓ Weiter bei "+cur.parentNode.querySelector("b").textContent;
+  }
+  function go(){if(!cur)return; var li=cur.closest("li"), a=stepOf(li); if(a&&a.classList.contains("zu"))a.classList.add("auf");
+    var y=li.getBoundingClientRect().top+window.pageYOffset-90; window.scrollTo({top:Math.max(0,y),behavior:"smooth"});}
+  btn.addEventListener("click",go);
+  subs.forEach(function(b){b.addEventListener("change",function(){if(b.checked){try{localStorage.setItem(LAST,b.id)}catch(e){}} next();});});
+  next();
+  if(cur&&!location.hash){setTimeout(function(){var li=cur.closest("li"); window.scrollTo(0,Math.max(0,li.getBoundingClientRect().top+window.pageYOffset-90));},60);}
+
+  // ---- Bild antippen = gross zeigen ----
+  var figs={};
+  [].slice.call(document.querySelectorAll("figure")).forEach(function(f){
+    var c=f.querySelector("figcaption"); if(!c)return;
+    var m=/^\s*Bild\s+([0-9A-Z]+[a-e]?)\./.exec(c.textContent); if(m&&!figs[m[1]])figs[m[1]]=f;
+  });
+  var lay=null;
+  function closeLay(){if(lay){lay.remove();lay=null;document.body.style.overflow="";}}
+  document.addEventListener("click",function(e){
+    var c=e.target.closest(".chip.pic"); if(!c)return;
+    var f=figs[c.getAttribute("data-bild")]; if(!f)return;
+    closeLay();
+    lay=document.createElement("div"); lay.id="bildlay";
+    var x=document.createElement("button"); x.type="button"; x.className="zu-x"; x.textContent="✕ zurück zu "+(c.closest("li").querySelector("label.sb b").textContent);
+    x.addEventListener("click",closeLay);
+    lay.appendChild(x); lay.appendChild(f.cloneNode(true)); document.body.appendChild(lay); document.body.style.overflow="hidden";
+  });
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLay();});
+})();
+</script>
+<script>
+(function(){
+  function embed(a){
+    var u=new URL(a.href);
+    u.searchParams.set('autoplay','1');u.searchParams.set('playsinline','1');u.searchParams.set('rel','0');u.searchParams.set('modestbranding','1');
+    return u.toString();
+  }
+  function close(box,a){box.remove();a.classList.remove('on');}
+  var phone=window.matchMedia('(pointer:coarse)').matches||window.innerWidth<820;
+  var ov=null, wasFs=false;
+  function closeOv(fromPop){
+    if(!ov)return; var o=ov; ov=null;
+    if(document.fullscreenElement){try{document.exitFullscreen()}catch(e){}}
+    try{screen.orientation.unlock()}catch(e){}
+    o.remove(); document.body.style.overflow='';
+    if(!fromPop&&history.state&&history.state.vid){history.back();}
+  }
+  function openOv(a){
+    closeOv();
+    ov=document.createElement('div'); ov.id='vidlay';
+    ov.innerHTML='<iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'+
+      '<div class="vbar"><button type="button" class="vr">&#8635; Nochmal</button><button type="button" class="vx">&#10005; Zurück zur Anleitung</button></div>';
+    var f=ov.querySelector('iframe'); f.src=embed(a); f.title=a.getAttribute('aria-label')||'Video';
+    ov.querySelector('.vx').onclick=function(){closeOv();};
+    ov.querySelector('.vr').onclick=function(){f.src='about:blank';setTimeout(function(){f.src=embed(a);},50);};
+    document.body.appendChild(ov); document.body.style.overflow='hidden';
+    try{history.pushState({vid:1},'');}catch(e){}
+    wasFs=false;
+    var rq=ov.requestFullscreen||ov.webkitRequestFullscreen;
+    if(rq){try{var p=rq.call(ov,{navigationUI:'hide'}); if(p&&p.then)p.then(function(){wasFs=true;try{screen.orientation.lock('landscape').catch(function(){})}catch(e){}}).catch(function(){});}catch(e){}}
+  }
+  window.addEventListener('popstate',function(){closeOv(true);});
+  document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&wasFs&&ov){closeOv();}});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a.ts'); if(!a) return;
+    e.preventDefault();
+    if(phone){openOv(a);return;}
+    var host=a.closest('.clip')||a.closest('li');
+    var box=host.nextElementSibling&&host.nextElementSibling.classList.contains('vbox')?host.nextElementSibling:null;
+    if(box){close(box,a);return;}
+    document.querySelectorAll('.vbox').forEach(function(b){var p=b.previousElementSibling;var x=p&&p.querySelector('a.ts.on');if(x)x.classList.remove('on');b.remove();});
+    box=document.createElement('div');box.className='vbox';
+    box.innerHTML='<div class="vf"><iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'+
+      '<div class="vbar"><button type="button" class="vr">&#8635; Nochmal</button><button type="button" class="vx">&#10005; Schließen</button></div>';
+    var f=box.querySelector('iframe'); f.src=embed(a); f.title=a.getAttribute('aria-label')||'Video';
+    box.querySelector('.vx').onclick=function(){close(box,a);};
+    box.querySelector('.vr').onclick=function(){f.src='about:blank';setTimeout(function(){f.src=embed(a);},50);};
+    host.insertAdjacentElement('afterend',box); a.classList.add('on');
+    box.scrollIntoView({block:'nearest',behavior:'smooth'});
+  });
+})();
+</script></body></html>
